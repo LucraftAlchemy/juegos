@@ -1,0 +1,22 @@
+{
+  "contado": "2026-12-26",
+  "iman": 1,
+  "piezas": [
+    {"clave": "Pa", "nombre": "Pasto", "varios": "Cubitos de pasto", "hay": 71, "color": "#8fc741", "tipo": "arriba", "como": "Lo verde va hacia arriba."},
+    {"clave": "Ag", "nombre": "Agua", "varios": "Cubitos de agua", "hay": 24, "color": "#1f9fd8", "tipo": "libre"},
+    {"clave": "La", "nombre": "Ladrillo", "varios": "Ladrillos", "hay": 24, "color": "#b56a35", "tipo": "libre", "como": "Gíralo hasta que las hileras queden acostadas."},
+    {"clave": "Pi", "nombre": "Piedra", "varios": "Piedras", "hay": 24, "color": "#cdd6da", "tipo": "libre"},
+    {"clave": "Ho", "nombre": "Hojas", "varios": "Hojas", "hay": 18, "color": "#2f9e44", "tipo": "libre"},
+    {"clave": "Tr", "nombre": "Tronco", "varios": "Troncos", "hay": 83, "color": "#a8957c", "tipo": "tronco", "como": "Parado: anillos arriba. Acostado: anillos a los lados."},
+    {"clave": "Ab", "nombre": "Abedul", "varios": "Abedules", "hay": 24, "color": "#eef1f2", "tipo": "tronco", "como": "Es el tronco blanco con manchas. Se acomoda igual que el tronco."},
+    {"clave": "Di", "nombre": "Dinamita", "varios": "Cubitos de dinamita", "hay": 6, "color": "#b8323f", "tipo": "libre"},
+    {"clave": "Pu", "nombre": "Puerta", "varios": "Puertas", "hay": 3, "color": "#d9702f", "tipo": "cara"},
+    {"clave": "Ve", "nombre": "Ventana", "varios": "Ventanas", "hay": 3, "color": "#9fd0de", "tipo": "libre"},
+    {"clave": "Co", "nombre": "Cofre", "varios": "Cofres", "hay": 3, "color": "#c98b45", "tipo": "cara"},
+    {"clave": "Ca", "nombre": "Calabaza", "varios": "Calabazas", "hay": 3, "color": "#ee8a2e", "tipo": "cara"},
+    {"clave": "Aj", "nombre": "Abeja", "varios": "Abejas", "hay": 3, "color": "#f2d541", "tipo": "cara"},
+    {"clave": "St", "nombre": "Steve", "varios": "Steves", "hay": 2, "color": "#2b6fb5", "tipo": "cara"},
+    {"clave": "Fe", "nombre": "Carita feliz", "varios": "Caritas felices", "hay": 3, "color": "#dfe07a", "tipo": "cara", "como": "La verde amarillenta que sonríe."},
+    {"clave": "Mo", "nombre": "Monstruo", "varios": "Monstruos", "hay": 4, "color": "#25b58f", "tipo": "cara", "como": "El turquesa con dientes."}
+  ]
+}

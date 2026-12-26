@@ -13,6 +13,12 @@ Sitio estático de juegos de ocio para Lucas (7 años). Cloudflare Pages publica
   - Código de guardado de 10 caracteres (`XXXXX-XXXXX`, sin I/L/O/U, con verificación): lleva liberados y medallas a otro dispositivo; al cargarlo se combina con lo que ya hay. Los récords (top 10 con nombre) se quedan en cada dispositivo.
 - `public/memorama/` — Memorama de 3, 6 o 12 pares con los Pokémon que Lucas elige. Cartas holográficas (capas arcoíris, brillitos y reflejo que siguen al dedo/mouse, o a la inclinación del iPad con «📱 Mover cartas»). Cry al voltear, combos, medalla por intentos y récords.
 - `public/laberinto/` — Laberinto aleatorio en canvas: 15 niveles de aventura y juego libre (Chico, Mediano, Grande, Gigante, Sorpresa). Pokémon corriendo con sprites animados de PMD Sprite Collab (CC BY-NC 4.0, se cargan desde GitHub; tamaños de cuadro en `SPR`). Se controla deslizando el dedo, tocando o con flechas/WASD. Poké Balls por el camino, llave 🔑 opcional que abre una zona de piedra: adentro se libera el siguiente Pokémon (si ya están todos, Master Ball). Si el laberinto no cabe, la cámara sigue al Pokémon y 🗺️ muestra todo.
+- `public/cubitos/` — Arma con Cubitos: planos paso a paso para armar con sus cubitos magnéticos de verdad (298 piezas). **La página se genera, no se edita a mano.** Todo lo suyo vive en `cubitos/` (fuera de `public/`):
+  - `cubitos/inventario.json` — las piezas que hay. `iman` es cuántos cubitos seguidos aguantan colgando de lado.
+  - `cubitos/planos/NN-nombre.json` — un archivo por construcción, en el orden en que salen. Cada nivel es un mapa visto desde arriba (primera fila = atrás, última = frente) con fichas como `Pa`, `Tr-` o `Puv`.
+  - `cubitos/visor.html` — la plantilla: estilo, texturas y código de la página.
+  - `cubitos/planos.py` — `python3 cubitos/planos.py` revisa todos los planos (piezas que alcanzan, cubitos que flotan o cuelgan de más, caras tapadas), dibuja vistas previas en `/tmp/cubitos` y arma `public/cubitos/index.html`. Con un archivo, revisa solo ese.
+  - Guarda en `localStorage["lucraft.cubitos.<plano>"]` el paso en que va y los cubitos marcados. No cambies el `nombre` de un plano publicado: de ahí sale su liga y lo guardado.
 
 ## Estilo
 
