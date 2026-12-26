@@ -18,6 +18,7 @@ Sitio estático de juegos de ocio para Lucas (7 años). Cloudflare Pages publica
   - `cubitos/planos/NN-nombre.json` — un archivo por construcción, en el orden en que salen. Cada nivel es un mapa visto desde arriba (primera fila = atrás, última = frente) con fichas como `Pa`, `Tr-` o `Puv`.
   - `cubitos/visor.html` — la plantilla: estilo, texturas y código de la página.
   - `cubitos/planos.py` — `python3 cubitos/planos.py` revisa todos los planos (piezas que alcanzan, cubitos que flotan o cuelgan de más, caras tapadas), dibuja vistas previas en `/tmp/cubitos` y arma `public/cubitos/index.html`. Con un archivo, revisa solo ese.
+  - `cubitos/prueba.py` — recorre la página en tablet, computadora y celular. Córrelo antes de cada push que toque los cubitos.
   - Guarda en `localStorage["lucraft.cubitos.<plano>"]` el paso en que va y los cubitos marcados. No cambies el `nombre` de un plano publicado: de ahí sale su liga y lo guardado.
 
 ## Estilo
