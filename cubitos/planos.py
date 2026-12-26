@@ -288,7 +288,7 @@ def pagina(planes, piezas, ruta):
     datos = {"titulo": "Arma con Cubitos", "casa": "../",
              "piezas": {k: {c: p[c] for c in ("nombre", "varios", "color", "tipo", "como", "hay") if c in p} for k, p in piezas.items()},
              "planes": []}
-    for plan, cubos, medida, dist in planes:
+    for plan, cubos, medida, dist in sorted(planes, key=lambda p: len(p[1])):  # los más chicos primero
         datos["planes"].append({
             "id": slug(plan["nombre"]), "nombre": plan["nombre"], "resumen": plan.get("resumen", ""),
             "dificultad": plan.get("dificultad", ""), "ancho": medida[0], "fondo": medida[1],

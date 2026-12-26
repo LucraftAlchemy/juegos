@@ -1,0 +1,39 @@
+{
+  "nombre": "Pino con regalos",
+  "dificultad": "Muy fácil",
+  "resumen": "Un pino con su estrella y regalos abajo.",
+  "niveles": [
+    {"titulo": "El tronco y los regalos",
+     "nota": "Los regalos van en las esquinas y sostienen las hojas.",
+     "mapa": [
+      "La  .   Pi",
+      ".   Tr  .",
+      "Cov .   Co>"]},
+    {"titulo": "Las hojas de abajo",
+     "mapa": [
+      "Ho  Ho  Ho",
+      "Ho  Tr  Ho",
+      "Ho  Ho  Ho"]},
+    {"titulo": "Más hojas",
+     "mapa": [
+      ".   Ho  .",
+      "Ho  Tr  Ho",
+      ".   Ho  ."]},
+    {"titulo": "Todavía más hojas",
+     "mapa": [
+      ".   Ho  .",
+      "Ho  Tr  Ho",
+      ".   Ho  ."]},
+    {"titulo": "La punta",
+     "mapa": [
+      ".   .   .",
+      ".   Ho  .",
+      ".   .   ."]},
+    {"titulo": "La estrella",
+     "nota": "La calabaza es la estrella.",
+     "mapa": [
+      ".   .   .",
+      ".   Cav .",
+      ".   .   ."]}
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "nombre": "Faro",
+  "dificultad": "Fácil",
+  "resumen": "Un faro de rayas en una isla, con un monstruo marino.",
+  "niveles": [
+    {"titulo": "El mar y la isla",
+     "mapa": [
+      "Ag  Ag  Ag  Ag  Ag  Ag",
+      "Ag  Pi  Pi  Pi  Pi  Ag",
+      "Ag  Pi  Pi  Pi  Pi  Ag",
+      "Ag  Pi  Pi  Pi  Pi  Ag",
+      "Ag  Pi  Pi  Pi  Pi  Ag",
+      "Ag  Ag  Ag  Ag  Ag  Ag"]},
+    {"titulo": "La puerta y los vecinos",
+     "nota": "El monstruo sale del agua.",
+     "mapa": [
+      ".   .   .   .   .   .",
+      ".   .   .   .   .   .",
+      ".   .   La  La  .   .",
+      ".   .   Puv La  .   .",
+      ".   Stv .   .   .   .",
+      ".   .   .   .   .   Mov"]},
+    {"titulo": "Raya blanca",
+     "mapa": [
+      ".   .   .   .   .   .",
+      ".   .   .   .   .   .",
+      ".   .   Ab  Ab  .   .",
+      ".   .   Ab  Ab  .   .",
+      ".   .   .   .   .   .",
+      ".   .   .   .   .   ."]},
+    {"titulo": "Raya roja",
+     "mapa": [
+      ".   .   .   .   .   .",
+      ".   .   .   .   .   .",
+      ".   .   La  La  .   .",
+      ".   .   La  La  .   .",
+      ".   .   .   .   .   .",
+      ".   .   .   .   .   ."]},
+    {"titulo": "Otra raya blanca",
+     "mapa": [
+      ".   .   .   .   .   .",
+      ".   .   .   .   .   .",
+      ".   .   Ab  Ab  .   .",
+      ".   .   Ab  Ab  .   .",
+      ".   .   .   .   .   .",
+      ".   .   .   .   .   ."]},
+    {"titulo": "Otra raya roja",
+     "mapa": [
+      ".   .   .   .   .   .",
+      ".   .   .   .   .   .",
+      ".   .   La  La  .   .",
+      ".   .   La  La  .   .",
+      ".   .   .   .   .   .",
+      ".   .   .   .   .   ."]},
+    {"titulo": "La luz",
+     "mapa": [
+      ".   .   .   .   .   .",
+      ".   .   .   .   .   .",
+      ".   .   Ab  Ve  .   .",
+      ".   .   Ve  Ve  .   .",
+      ".   .   .   .   .   .",
+      ".   .   .   .   .   ."]},
+    {"titulo": "El techo",
+     "mapa": [
+      ".   .   .   .   .   .",
+      ".   .   .   .   .   .",
+      ".   .   La  La  .   .",
+      ".   .   La  La  .   .",
+      ".   .   .   .   .   .",
+      ".   .   .   .   .   ."]}
+  ]
+}

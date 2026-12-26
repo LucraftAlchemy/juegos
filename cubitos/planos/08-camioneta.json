@@ -1,0 +1,29 @@
+{
+  "nombre": "Camioneta",
+  "dificultad": "Fácil",
+  "resumen": "Una camioneta roja con llantas de tronco y carga atrás.",
+  "niveles": [
+    {"titulo": "Las llantas",
+     "nota": "Las llantas son troncos acostados: los anillos miran hacia ti.",
+     "mapa": [
+      ".   Tr| .   .   .   Tr| .",
+      "Pi  Pi  Pi  Pi  Pi  Pi  Pi",
+      ".   Tr| .   .   .   Tr| ."]},
+    {"titulo": "La caja y el frente",
+     "nota": "Las calabazas son los faros. Empieza por la fila de en medio.",
+     "mapa": [
+      "Tr- Tr- Tr- Tr- La  La  Ca>",
+      "Tr- Tr- Tr- Tr- La  La  La",
+      "Tr- Tr- Tr- Tr- La  La  Ca>"]},
+    {"titulo": "La cabina y la carga",
+     "mapa": [
+      "Ho  .   Ho  .   La  Ve  .",
+      ".   .   .   .   La  Ve  .",
+      "Cov .   Ajv .   La  Ve  ."]},
+    {"titulo": "El techo",
+     "mapa": [
+      ".   .   .   .   La  La  .",
+      ".   .   .   .   La  La  .",
+      ".   .   .   .   La  La  ."]}
+  ]
+}

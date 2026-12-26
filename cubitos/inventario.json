@@ -1,6 +1,7 @@
 {
   "contado": "2026-12-26",
   "iman": 1,
+  "iman_prueba": "26 dic 2026: con 1 aguantaron el techo y la copa del árbol de la cabaña. Falta probar 2.",
   "piezas": [
     {"clave": "Pa", "nombre": "Pasto", "varios": "Cubitos de pasto", "hay": 71, "color": "#8fc741", "tipo": "arriba", "como": "Lo verde va hacia arriba."},
     {"clave": "Ag", "nombre": "Agua", "varios": "Cubitos de agua", "hay": 24, "color": "#1f9fd8", "tipo": "libre"},

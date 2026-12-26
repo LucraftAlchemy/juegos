@@ -1,0 +1,64 @@
+{
+  "nombre": "Cohete",
+  "dificultad": "Fácil",
+  "resumen": "Un cohete blanco con punta roja, listo para despegar.",
+  "niveles": [
+    {"titulo": "La pista",
+     "mapa": [
+      "Pi  Pi  Pi  Pi  Pi",
+      "Pi  Pi  Pi  Pi  Pi",
+      "Pi  Pi  La  Pi  Pi",
+      "Pi  Pi  Pi  Pi  Pi",
+      "Pi  Pi  Pi  Pi  Pi"]},
+    {"titulo": "Los motores y el astronauta",
+     "nota": "El cohete es de abedul y los motores de afuera, de ladrillo.",
+     "mapa": [
+      ".   .   La  .   .",
+      ".   .   Ab  .   .",
+      "La  Ab  Ab  Ab  La",
+      ".   .   Ab  .   .",
+      "Stv .   La  .   ."]},
+    {"titulo": "Otra vez motores",
+     "mapa": [
+      ".   .   La  .   .",
+      ".   .   Ab  .   .",
+      "La  Ab  Ab  Ab  La",
+      ".   .   Ab  .   .",
+      ".   .   La  .   ."]},
+    {"titulo": "El cuerpo",
+     "mapa": [
+      ".   .   .   .   .",
+      ".   .   Ab  .   .",
+      ".   Ab  Ab  Ab  .",
+      ".   .   Ab  .   .",
+      ".   .   .   .   ."]},
+    {"titulo": "Las ventanas",
+     "mapa": [
+      ".   .   .   .   .",
+      ".   .   Ab  .   .",
+      ".   Ve  Ab  Ve  .",
+      ".   .   Ve  .   .",
+      ".   .   .   .   ."]},
+    {"titulo": "Más cuerpo",
+     "mapa": [
+      ".   .   .   .   .",
+      ".   .   Ab  .   .",
+      ".   Ab  Ab  Ab  .",
+      ".   .   Ab  .   .",
+      ".   .   .   .   ."]},
+    {"titulo": "La punta roja",
+     "mapa": [
+      ".   .   .   .   .",
+      ".   .   La  .   .",
+      ".   La  La  La  .",
+      ".   .   La  .   .",
+      ".   .   .   .   ."]},
+    {"titulo": "La puntita",
+     "mapa": [
+      ".   .   .   .   .",
+      ".   .   .   .   .",
+      ".   .   La  .   .",
+      ".   .   .   .   .",
+      ".   .   .   .   ."]}
+  ]
+}

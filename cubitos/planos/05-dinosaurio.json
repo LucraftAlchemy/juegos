@@ -1,0 +1,35 @@
+{
+  "nombre": "Dinosaurio",
+  "dificultad": "Muy fácil",
+  "resumen": "Un dinosaurio verde de cuello largo, con cara chistosa.",
+  "niveles": [
+    {"titulo": "Las patas y la cola",
+     "nota": "La fila de en medio es la panza y la cola.",
+     "mapa": [
+      ".   .   Tr  .   .   Tr  .",
+      "Ho  Ho  Tr  Tr  Tr  Tr  .",
+      ".   .   Tr  .   .   Tr  ."]},
+    {"titulo": "El cuerpo",
+     "mapa": [
+      ".   .   Ho  Ho  Ho  Ho  .",
+      ".   Ho  Ho  Ho  Ho  Ho  .",
+      ".   .   Ho  Ho  Ho  Ho  ."]},
+    {"titulo": "Los picos y el cuello",
+     "nota": "Los picos de la espalda son de ladrillo.",
+     "mapa": [
+      ".   .   .   .   .   .   .",
+      ".   .   La  La  La  Ho  .",
+      ".   .   .   .   .   .   ."]},
+    {"titulo": "El cuello",
+     "mapa": [
+      ".   .   .   .   .   .   .",
+      ".   .   .   .   .   Ho  .",
+      ".   .   .   .   .   .   ."]},
+    {"titulo": "La cabeza",
+     "nota": "La cara se pega de lado al cuello.",
+     "mapa": [
+      ".   .   .   .   .   .   .",
+      ".   .   .   .   .   Ho  Mo>",
+      ".   .   .   .   .   .   ."]}
+  ]
+}

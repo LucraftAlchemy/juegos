@@ -1,0 +1,36 @@
+{
+  "nombre": "Perrito",
+  "dificultad": "Muy fácil",
+  "resumen": "Un perrito café con patas blancas y la cola parada.",
+  "niveles": [
+    {"titulo": "Las patas y la panza",
+     "nota": "Las patas son de abedul y la panza, de tronco. Todos van parados.",
+     "mapa": [
+      ".   Ab  .   .   Ab  .",
+      ".   Tr  Tr  Tr  Tr  .",
+      ".   Ab  .   .   Ab  ."]},
+    {"titulo": "El cuerpo",
+     "nota": "Pon primero la fila de en medio. La cola se pega de lado, al final.",
+     "mapa": [
+      ".   Tr- Tr- Tr- Ab  .",
+      "Tr- Tr- Tr- Tr- Ab  .",
+      ".   Tr- Tr- Tr- Ab  ."]},
+    {"titulo": "El hocico y la cola",
+     "nota": "La nariz es un abedul acostado: los anillos miran a la derecha.",
+     "mapa": [
+      ".   .   .   Tr- Ab  .",
+      "Ab  .   .   Tr- Ab  Ab-",
+      ".   .   .   Tr- Ab  ."]},
+    {"titulo": "Los ojos",
+     "nota": "Los ojos son troncos acostados: los anillos miran a la derecha.",
+     "mapa": [
+      ".   .   .   Tr- Tr- .",
+      ".   .   .   Tr- Ab| .",
+      ".   .   .   Tr- Tr- ."]},
+    {"titulo": "Las orejas",
+     "mapa": [
+      ".   .   .   La  .   .",
+      ".   .   .   .   .   .",
+      ".   .   .   La  .   ."]}
+  ]
+}

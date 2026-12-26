@@ -1,0 +1,60 @@
+{
+  "nombre": "Barco de vela",
+  "dificultad": "Fácil",
+  "resumen": "Un barco de troncos con vela blanca y su capitán.",
+  "niveles": [
+    {"titulo": "El mar y el fondo del barco",
+     "nota": "Pon primero los troncos y luego rodéalos de agua.",
+     "mapa": [
+      "Ag  Ag  Ag  Ag  Ag  Ag  Ag",
+      "Ag  Tr- Tr- Tr- Tr- Tr- Ag",
+      "Ag  Tr- Tr- Tr- Tr- Tr- Ag",
+      "Ag  Tr- Tr- Tr- Tr- Tr- Ag",
+      "Ag  Ag  Ag  Ag  Ag  Ag  Ag"]},
+    {"titulo": "Los lados y el piso",
+     "nota": "El ladrillo es el piso. La punta del barco va a la derecha.",
+     "mapa": [
+      ".   .   .   .   .   .   .",
+      ".   Tr- Tr- Tr- Tr- .   .",
+      ".   Tr- La  La  La  Tr- Tr-",
+      ".   Tr- Tr- Tr- Tr- .   .",
+      ".   .   .   .   .   .   ."]},
+    {"titulo": "El palo y el capitán",
+     "nota": "El capitán va en la punta, viendo el mar.",
+     "mapa": [
+      ".   .   .   .   .   .   .",
+      ".   Tr  .   .   .   .   .",
+      ".   Tr  .   Tr  .   St> .",
+      ".   Tr  .   .   .   .   .",
+      ".   .   .   .   .   .   ."]},
+    {"titulo": "La vela",
+     "nota": "La vela se pega a los dos lados del palo.",
+     "mapa": [
+      ".   .   .   .   .   .   .",
+      ".   .   .   Ab| .   .   .",
+      ".   .   .   Tr  .   .   .",
+      ".   .   .   Ab| .   .   .",
+      ".   .   .   .   .   .   ."]},
+    {"titulo": "Más vela",
+     "mapa": [
+      ".   .   .   .   .   .   .",
+      ".   .   .   Ab| .   .   .",
+      ".   .   .   Ab| .   .   .",
+      ".   .   .   Ab| .   .   .",
+      ".   .   .   .   .   .   ."]},
+    {"titulo": "Todavía más vela",
+     "mapa": [
+      ".   .   .   .   .   .   .",
+      ".   .   .   Ab| .   .   .",
+      ".   .   .   Ab| .   .   .",
+      ".   .   .   Ab| .   .   .",
+      ".   .   .   .   .   .   ."]},
+    {"titulo": "La bandera",
+     "mapa": [
+      ".   .   .   .   .   .   .",
+      ".   .   .   .   .   .   .",
+      ".   .   .   La  .   .   .",
+      ".   .   .   .   .   .   .",
+      ".   .   .   .   .   .   ."]}
+  ]
+}

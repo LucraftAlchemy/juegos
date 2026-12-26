@@ -14,11 +14,12 @@ Sitio estático de juegos de ocio para Lucas (7 años). Cloudflare Pages publica
 - `public/memorama/` — Memorama de 3, 6 o 12 pares con los Pokémon que Lucas elige. Cartas holográficas (capas arcoíris, brillitos y reflejo que siguen al dedo/mouse, o a la inclinación del iPad con «📱 Mover cartas»). Cry al voltear, combos, medalla por intentos y récords.
 - `public/laberinto/` — Laberinto aleatorio en canvas: 15 niveles de aventura y juego libre (Chico, Mediano, Grande, Gigante, Sorpresa). Pokémon corriendo con sprites animados de PMD Sprite Collab (CC BY-NC 4.0, se cargan desde GitHub; tamaños de cuadro en `SPR`). Se controla deslizando el dedo, tocando o con flechas/WASD. Poké Balls por el camino, llave 🔑 opcional que abre una zona de piedra: adentro se libera el siguiente Pokémon (si ya están todos, Master Ball). Si el laberinto no cabe, la cámara sigue al Pokémon y 🗺️ muestra todo.
 - `public/cubitos/` — Arma con Cubitos: planos paso a paso para armar con sus cubitos magnéticos de verdad (298 piezas). **La página se genera, no se edita a mano.** Todo lo suyo vive en `cubitos/` (fuera de `public/`):
-  - `cubitos/inventario.json` — las piezas que hay. `iman` es cuántos cubitos seguidos aguantan colgando de lado.
-  - `cubitos/planos/NN-nombre.json` — un archivo por construcción, en el orden en que salen. Cada nivel es un mapa visto desde arriba (primera fila = atrás, última = frente) con fichas como `Pa`, `Tr-` o `Puv`.
+  - `cubitos/inventario.json` — las piezas que hay. `iman` es cuántos cubitos seguidos aguantan colgando de lado; con 1 ya se armó la cabaña completa.
+  - `cubitos/planos/NN-nombre.json` — un archivo por construcción. En la página salen de menor a mayor número de cubitos, y los ya terminados llevan ⭐. Cada nivel es un mapa visto desde arriba (primera fila = atrás, última = frente) con fichas como `Pa`, `Tr-` o `Puv`.
   - `cubitos/visor.html` — la plantilla: estilo, texturas y código de la página.
   - `cubitos/planos.py` — `python3 cubitos/planos.py` revisa todos los planos (piezas que alcanzan, cubitos que flotan o cuelgan de más, caras tapadas), dibuja vistas previas en `/tmp/cubitos` y arma `public/cubitos/index.html`. Con un archivo, revisa solo ese.
   - `cubitos/prueba.py` — recorre la página en tablet, computadora y celular. Córrelo antes de cada push que toque los cubitos.
+  - **Lo que prefieren:** planos chicos y fáciles, de 25 a 70 cubitos; pocos grandes. Trucos que gustan: un tronco acostado hace de ojo, llanta o nariz (se ven los anillos), y las piezas con cara sirven de cabeza o de faros.
   - Guarda en `localStorage["lucraft.cubitos.<plano>"]` el paso en que va y los cubitos marcados. No cambies el `nombre` de un plano publicado: de ahí sale su liga y lo guardado.
 
 ## Estilo

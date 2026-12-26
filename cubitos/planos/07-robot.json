@@ -1,0 +1,43 @@
+{
+  "nombre": "Robot",
+  "dificultad": "Fácil",
+  "resumen": "Un robot de piedra con ojos redondos y un foco en la cabeza.",
+  "niveles": [
+    {"titulo": "Los pies",
+     "mapa": [
+      ".   Pi  .   Pi  .",
+      ".   Pi  .   Pi  ."]},
+    {"titulo": "Las piernas",
+     "mapa": [
+      ".   Tr  .   Tr  .",
+      ".   Tr  .   Tr  ."]},
+    {"titulo": "La cintura",
+     "nota": "Pon primero las orillas y al final el centro.",
+     "mapa": [
+      ".   Pi  Pi  Pi  .",
+      ".   Pi  Pi  Pi  ."]},
+    {"titulo": "La panza y las manos",
+     "nota": "El cofre es su panel de botones. Las manos se pegan de lado.",
+     "mapa": [
+      ".   Pi  Pi  Pi  .",
+      "Tr  Pi  Cov Pi  Tr"]},
+    {"titulo": "Los hombros",
+     "mapa": [
+      ".   Pi  Pi  Pi  .",
+      "Tr  Pi  Pi  Pi  Tr"]},
+    {"titulo": "La boca",
+     "nota": "El ladrillo es la boca.",
+     "mapa": [
+      ".   Ab  Ab  Ab  .",
+      ".   Ab  La  Ab  ."]},
+    {"titulo": "Los ojos",
+     "nota": "Los ojos son troncos acostados: los anillos miran hacia ti.",
+     "mapa": [
+      ".   Ab  Ab  Ab  .",
+      ".   Tr| Ab  Tr| ."]},
+    {"titulo": "El foco",
+     "mapa": [
+      ".   .   .   .   .",
+      ".   .   Cav .   ."]}
+  ]
+}
