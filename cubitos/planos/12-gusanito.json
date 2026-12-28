@@ -1,0 +1,15 @@
+{
+  "nombre": "Gusanito",
+  "dificultad": "Muy fácil",
+  "resumen": "Un gusanito verde que va caminando.",
+  "niveles": [
+    {"titulo": "La panza",
+     "nota": "Deja el hueco: ahí se dobla el gusanito.",
+     "mapa": [
+      "Pa  Pa  .   Pa  Pa  Pa"]},
+    {"titulo": "La joroba y la cabeza",
+     "nota": "El pasto de en medio se pega de lado: ponlo al final.",
+     "mapa": [
+      ".   Pa  Pa  Pa  .   Fe>"]}
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "nombre": "Casita de pasto",
+  "dificultad": "Fácil",
+  "resumen": "Una casita de troncos con techo de pasto y ventana redonda.",
+  "niveles": [
+    {"titulo": "Las paredes",
+     "nota": "Las esquinas van con el tronco parado y las paredes con el tronco acostado.",
+     "mapa": [
+      "Tr  Tr- Tr- Tr",
+      "Tr| .   .   Tr|",
+      "Tr  Puv Tr- Tr"]},
+    {"titulo": "La ventana redonda",
+     "nota": "La ventana es un tronco acostado: los anillos miran hacia ti.",
+     "mapa": [
+      "Tr  Tr- Tr- Tr",
+      "Tr| .   .   Tr|",
+      "Tr  Tr- Tr| Tr"]},
+    {"titulo": "El techo",
+     "nota": "Primero las orillas y al final el centro.",
+     "mapa": [
+      "Pa  Pa  Pa  Pa",
+      "Pa  Pa  Pa  Pa",
+      "Pa  Pa  Pa  Pa"]},
+    {"titulo": "La punta del techo",
+     "mapa": [
+      ".   .   .   .",
+      "Pa  Pa  Pa  Pa",
+      ".   .   .   ."]},
+    {"titulo": "La chimenea",
+     "mapa": [
+      ".   .   .   .",
+      "La  .   .   .",
+      ".   .   .   ."]}
+  ]
+}

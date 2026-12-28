@@ -1,0 +1,40 @@
+{
+  "nombre": "Semáforo",
+  "dificultad": "Muy fácil",
+  "resumen": "Un semáforo para la camioneta: verde, amarillo y rojo.",
+  "niveles": [
+    {"titulo": "La base",
+     "mapa": [
+      ".   Tr| .",
+      "Tr- Tr  Tr-",
+      ".   Tr| ."]},
+    {"titulo": "El poste",
+     "mapa": [
+      ".   .   .",
+      ".   Tr  .",
+      ".   .   ."]},
+    {"titulo": "Más poste",
+     "mapa": [
+      ".   .   .",
+      ".   Tr  .",
+      ".   .   ."]},
+    {"titulo": "Verde: avanza",
+     "nota": "El monstruo es la luz verde.",
+     "mapa": [
+      ".   .   .",
+      ".   Mov .",
+      ".   .   ."]},
+    {"titulo": "Amarillo: despacio",
+     "nota": "La abeja es la luz amarilla.",
+     "mapa": [
+      ".   .   .",
+      ".   Ajv .",
+      ".   .   ."]},
+    {"titulo": "Rojo: alto",
+     "nota": "El ladrillo es la luz roja.",
+     "mapa": [
+      ".   .   .",
+      ".   La  .",
+      ".   .   ."]}
+  ]
+}

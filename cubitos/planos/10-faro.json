@@ -20,7 +20,7 @@
       ".   .   Puv La  .   .",
       ".   Stv .   .   .   .",
       ".   .   .   .   .   Mov"]},
-    {"titulo": "Raya blanca",
+    {"titulo": "Raya clara",
      "mapa": [
       ".   .   .   .   .   .",
       ".   .   .   .   .   .",
@@ -28,7 +28,7 @@
       ".   .   Ab  Ab  .   .",
       ".   .   .   .   .   .",
       ".   .   .   .   .   ."]},
-    {"titulo": "Raya roja",
+    {"titulo": "Raya oscura",
      "mapa": [
       ".   .   .   .   .   .",
       ".   .   .   .   .   .",
@@ -36,7 +36,7 @@
       ".   .   La  La  .   .",
       ".   .   .   .   .   .",
       ".   .   .   .   .   ."]},
-    {"titulo": "Otra raya blanca",
+    {"titulo": "Otra raya clara",
      "mapa": [
       ".   .   .   .   .   .",
       ".   .   .   .   .   .",
@@ -44,7 +44,7 @@
       ".   .   Ab  Ab  .   .",
       ".   .   .   .   .   .",
       ".   .   .   .   .   ."]},
-    {"titulo": "Otra raya roja",
+    {"titulo": "Otra raya oscura",
      "mapa": [
       ".   .   .   .   .   .",
       ".   .   .   .   .   .",

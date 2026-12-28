@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&display=swap">
 <style>
 /* Página generada por cubitos/planos.py a partir de cubitos/visor.html y cubitos/planos/*.json: no la edites a mano.
-   Pantallas: elegir construcción → juntar piezas → un plano por nivel → terminado. */
+   Pantallas: elegir construcción → juntar piezas → un plano por nivel → terminado → con lo que sobra. */
 :root{--ink:#2b2140;--muted:#5b4d78;--lila:#B79CF0;--red:#E1262D;--ok:#2E9E4F;--blue:#2F7BE5;--campo:#a6dbf5}
 .c1{--campo:#ffb199}.c2{--campo:#ffd75e}.c3{--campo:#cdbcff}
 *{box-sizing:border-box;min-width:0}
@@ -20,7 +20,7 @@ h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
 svg{display:block}
 .r{color:var(--red)}
 .bar{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px))}
-.bar h1{flex:1;font-size:clamp(22px,4.4vw,34px);line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar h1{flex:1;font-size:clamp(22px,4.4vw,34px);line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pill{flex:none;width:50px;height:50px;border-radius:14px;background:#fff;border:3px solid var(--lila);display:grid;place-items:center;text-decoration:none;font-size:22px;line-height:1;cursor:pointer;padding:0;color:inherit}
 .b{font:700 20px/1.1 "Mali",system-ui,sans-serif;border:0;border-radius:18px;min-height:56px;padding:10px 22px;color:#fff;background:var(--blue);box-shadow:0 5px 0 rgba(0,0,0,.24);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
 .b:active,.pill:active{transform:translateY(3px)}.b.ok{background:var(--ok)}.b.claro{background:#fff;color:var(--ink)}
@@ -28,16 +28,52 @@ svg{display:block}
 :focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 
 /* Elegir */
-#elegir{display:grid;min-height:100vh;min-height:100dvh;grid-template-rows:auto 1fr}
-#lista{display:grid;grid-template-columns:1fr 1fr}
-#lista a{position:relative;background:var(--campo);color:inherit;text-decoration:none;padding:12px 12px 16px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;content-visibility:auto;contain-intrinsic-size:auto 280px}
-#lista svg{width:100%;height:clamp(150px,44vw,190px)}
-#lista h2{font-size:22px;line-height:1.1;margin-top:auto}
-#lista .res,#lista .b{display:none}
+#elegir{display:grid;min-height:100vh;min-height:100dvh;grid-template-rows:auto auto 1fr}
+.tarjetas{display:grid;grid-template-columns:1fr 1fr}
+.tarjetas a{position:relative;background:var(--campo);color:inherit;text-decoration:none;padding:12px 12px 16px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;content-visibility:auto;contain-intrinsic-size:auto 280px}
+.tarjetas svg{width:100%;height:clamp(150px,44vw,190px)}
+.tarjetas h2{font-size:22px;line-height:1.1;margin-top:auto}
+.tarjetas .res,.tarjetas .b{display:none}
 .cuantos{display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px;line-height:1.25}
-#lista .ya{position:absolute;left:10px;top:10px;background:#fff;border-radius:12px;padding:4px 10px;font-size:15px;font-weight:700}
-@media(min-width:700px){#lista a{padding:18px 20px 26px;gap:6px;contain-intrinsic-size:auto 480px}#lista svg{height:clamp(240px,32vh,340px)}#lista h2{font-size:32px}#lista .res{display:block}#lista .b{display:inline-flex;margin-top:8px}#lista .ya{font-size:17px}}
-@media(min-width:860px) and (orientation:landscape){#lista{grid-template-columns:repeat(3,1fr)}#lista svg{height:clamp(240px,42vh,360px)}}
+.tarjetas .ya{order:-1;align-self:flex-start;margin:-4px 0 4px -4px;background:#fff;border-radius:12px;padding:4px 10px;font-size:15px;font-weight:700}
+@media(min-width:700px){.tarjetas a{padding:18px 20px 26px;gap:6px;contain-intrinsic-size:auto 480px}.tarjetas svg{height:clamp(240px,32vh,340px)}.tarjetas h2{font-size:32px}.tarjetas .res{display:block}.tarjetas .b{display:inline-flex;margin-top:8px}.tarjetas .ya{position:absolute;left:10px;top:10px;margin:0;font-size:17px}}
+@media(min-width:860px) and (orientation:landscape){.tarjetas{grid-template-columns:repeat(3,1fr)}.tarjetas svg{height:clamp(240px,42vh,360px)}}
+#antesala{display:flex;flex-wrap:wrap;gap:12px;padding:0 max(14px,env(safe-area-inset-right,0px)) 18px max(14px,env(safe-area-inset-left,0px))}
+#antesala a{text-decoration:none;text-align:center}
+#quien{display:flex;align-items:center;justify-content:center;gap:0 8px;min-height:56px;padding:6px 18px;border-radius:18px;background:#fff;border:3px solid var(--lila);color:inherit;font-size:20px;line-height:1.1}
+#saludo{flex:1 1 100%}#saludo:empty{display:none}
+@media(max-width:479px){#antesala a{flex:1 1 100%;font-size:18.5px;padding-inline:10px}}
+
+/* ¿Quién juega? */
+#jugador{min-height:100vh;min-height:100dvh}
+#jugador>div{padding:10px max(18px,env(safe-area-inset-right,0px)) 30px max(18px,env(safe-area-inset-left,0px));display:grid;gap:22px;max-width:680px;font-size:20px}
+#jugador form{display:grid;gap:8px}
+#nombre{flex:1 1 200px;font:700 24px/1.2 "Mali",system-ui,sans-serif;color:inherit;background:#fff;border:3px solid var(--lila);border-radius:16px;min-height:58px;padding:6px 16px}
+#jugador small{color:var(--muted);font-size:16px}
+#dicho{display:grid;gap:14px}#dicho:empty,#conocidos:empty{display:none}
+#salir{justify-self:start}
+
+/* Con lo que sobra */
+#sobras{min-height:100vh;min-height:100dvh}
+#sobras h2{font-size:clamp(24px,3.6vw,32px);line-height:1.15}
+#sobras .tarjetas h2{font-size:clamp(22px,3vw,30px)}
+#mesa,.titular{padding:6px max(18px,env(safe-area-inset-right,0px)) 16px max(18px,env(safe-area-inset-left,0px));display:grid;gap:10px}
+.titular{padding-top:18px}
+#armados{display:flex;flex-wrap:wrap;gap:8px}
+#armados button{font:700 18px/1.1 "Mali",system-ui,sans-serif;color:inherit;background:#fff;border:3px solid var(--lila);border-radius:14px;padding:8px 14px;min-height:48px;cursor:pointer;touch-action:manipulation}
+#armados button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+#armados button[aria-pressed=true]::before{content:"✓ "}
+.tarjetas .cambio{font-weight:700;line-height:1.25}
+.juntas{display:grid;gap:14px;padding:0 max(14px,env(safe-area-inset-right,0px)) 26px max(14px,env(safe-area-inset-left,0px))}
+.juntas li{background:var(--campo);border-radius:20px;padding:12px 10px 14px;display:grid;gap:6px}
+.juntas .tres{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.juntas a{color:inherit;text-decoration:none;display:grid;gap:6px;justify-items:center;align-content:end;text-align:center;font-weight:700;font-size:clamp(16px,2.2vw,21px);line-height:1.1}
+.juntas svg{width:100%;height:clamp(96px,17vh,170px)}
+.juntas p{text-align:center}
+@media(min-width:1000px) and (orientation:landscape){.juntas{grid-template-columns:repeat(3,1fr)}.juntas svg{height:110px}.juntas a{font-size:18px}}
+.aviso{background:#fff;border-radius:14px;padding:8px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;justify-self:start}
+.aviso .b{min-height:46px;font-size:18px;padding:8px 16px}.aviso .b.claro{background:#F4F0FF}
+.fila{display:flex;flex-wrap:wrap;gap:12px}
 
 /* Armar */
 #armar{background:var(--campo);min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto auto 1fr auto}
@@ -79,7 +115,23 @@ svg{display:block}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="arte"></defs></svg>
 <main id="elegir" hidden>
   <header class="bar"><a class="pill" id="casa" href="../" aria-label="Regresar a los juegos">🏠</a><h1 id="titulo"></h1></header>
-  <div id="lista"></div>
+  <div id="antesala"><a class="b" id="irSobras" href="#sobras">🧩 ¿Qué armo con lo que sobra?</a><a id="quien" href="#jugador"></a><p id="saludo" role="status"></p></div>
+  <div id="lista" class="tarjetas"></div>
+</main>
+<main id="sobras" hidden>
+  <header class="bar"><a class="pill" href="#elegir" aria-label="Ver todos los planos">⬅️</a><h1><span class="r">C</span>on lo que sobra</h1></header>
+  <section id="mesa"><h2>¿Qué tienes armado?</h2><p>Tócalo para marcarlo.</p><div id="armados"></div></section>
+  <div id="alcanza"></div>
+</main>
+<main id="jugador" hidden>
+  <header class="bar"><a class="pill" href="#elegir" aria-label="Ver todos los planos">⬅️</a><h1><span class="r">¿</span>Quién juega?</h1></header>
+  <div>
+    <p id="ahorita"></p>
+    <div id="conocidos" class="fila"></div>
+    <form id="entrar"><label for="nombre"><b>Escribe tu nombre</b></label><div class="fila"><input id="nombre" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><button class="b ok">Entrar</button></div><small>Solo tu nombre o un apodo, sin apellidos.</small></form>
+    <div id="dicho" aria-live="polite"></div>
+    <button class="b claro" id="salir" hidden>Jugar sin nombre</button>
+  </div>
 </main>
 <main id="armar" hidden>
   <header class="bar"><a class="pill" id="volver" href="#elegir" aria-label="Ver todos los planos">⬅️</a><h1 id="cual"></h1><button class="pill" id="voz" aria-label="Leer en voz alta">🔊</button></header>
@@ -87,14 +139,14 @@ svg{display:block}
   <div id="hojas"></div>
   <nav id="pie" aria-label="Pasos"><button class="b claro" id="antes">Atrás</button><div id="pasos"></div><button class="b ok" id="sigue">Sigue</button></nav>
 </main>
-<script type="application/json" id="datos">{"titulo":"Arma con Cubitos","casa":"../","piezas":{"Pa":{"nombre":"Pasto","varios":"Cubitos de pasto","color":"#8fc741","tipo":"arriba","como":"Lo verde va hacia arriba.","hay":71},"Ag":{"nombre":"Agua","varios":"Cubitos de agua","color":"#1f9fd8","tipo":"libre","hay":24},"La":{"nombre":"Ladrillo","varios":"Ladrillos","color":"#b56a35","tipo":"libre","como":"Gíralo hasta que las hileras queden acostadas.","hay":24},"Pi":{"nombre":"Piedra","varios":"Piedras","color":"#cdd6da","tipo":"libre","hay":24},"Ho":{"nombre":"Hojas","varios":"Hojas","color":"#2f9e44","tipo":"libre","hay":18},"Tr":{"nombre":"Tronco","varios":"Troncos","color":"#a8957c","tipo":"tronco","como":"Parado: anillos arriba. Acostado: anillos a los lados.","hay":83},"Ab":{"nombre":"Abedul","varios":"Abedules","color":"#eef1f2","tipo":"tronco","como":"Es el tronco blanco con manchas. Se acomoda igual que el tronco.","hay":24},"Di":{"nombre":"Dinamita","varios":"Cubitos de dinamita","color":"#b8323f","tipo":"libre","hay":6},"Pu":{"nombre":"Puerta","varios":"Puertas","color":"#d9702f","tipo":"cara","hay":3},"Ve":{"nombre":"Ventana","varios":"Ventanas","color":"#9fd0de","tipo":"libre","hay":3},"Co":{"nombre":"Cofre","varios":"Cofres","color":"#c98b45","tipo":"cara","hay":3},"Ca":{"nombre":"Calabaza","varios":"Calabazas","color":"#ee8a2e","tipo":"cara","hay":3},"Aj":{"nombre":"Abeja","varios":"Abejas","color":"#f2d541","tipo":"cara","hay":3},"St":{"nombre":"Steve","varios":"Steves","color":"#2b6fb5","tipo":"cara","hay":2},"Fe":{"nombre":"Carita feliz","varios":"Caritas felices","color":"#dfe07a","tipo":"cara","como":"La verde amarillenta que sonríe.","hay":3},"Mo":{"nombre":"Monstruo","varios":"Monstruos","color":"#25b58f","tipo":"cara","como":"El turquesa con dientes.","hay":4}},"planes":[{"id":"pino-con-regalos","nombre":"Pino con regalos","resumen":"Un pino con su estrella y regalos abajo.","dificultad":"Muy fácil","ancho":3,"fondo":3,"niveles":[{"titulo":"El tronco y los regalos","nota":"Los regalos van en las esquinas y sostienen las hojas."},{"titulo":"Las hojas de abajo","nota":""},{"titulo":"Más hojas","nota":""},{"titulo":"Todavía más hojas","nota":""},{"titulo":"La punta","nota":""},{"titulo":"La estrella","nota":"La calabaza es la estrella."}],"cubos":[[0,0,0,"La","",0],[2,0,0,"Pi","",0],[1,1,0,"Tr","",0],[0,2,0,"Co","v",0],[2,2,0,"Co",">",0],[0,0,1,"Ho","",0],[1,0,1,"Ho","",1],[2,0,1,"Ho","",0],[0,1,1,"Ho","",1],[1,1,1,"Tr","",0],[2,1,1,"Ho","",1],[0,2,1,"Ho","",0],[1,2,1,"Ho","",1],[2,2,1,"Ho","",0],[1,0,2,"Ho","",0],[0,1,2,"Ho","",0],[1,1,2,"Tr","",0],[2,1,2,"Ho","",0],[1,2,2,"Ho","",0],[1,0,3,"Ho","",0],[0,1,3,"Ho","",0],[1,1,3,"Tr","",0],[2,1,3,"Ho","",0],[1,2,3,"Ho","",0],[1,1,4,"Ho","",0],[1,1,5,"Ca","v",0]]},{"id":"dinosaurio","nombre":"Dinosaurio","resumen":"Un dinosaurio verde de cuello largo, con cara chistosa.","dificultad":"Muy fácil","ancho":7,"fondo":3,"niveles":[{"titulo":"Las patas y la cola","nota":"La fila de en medio es la panza y la cola."},{"titulo":"El cuerpo","nota":""},{"titulo":"Los picos y el cuello","nota":"Los picos de la espalda son de ladrillo."},{"titulo":"El cuello","nota":""},{"titulo":"La cabeza","nota":"La cara se pega de lado al cuello."}],"cubos":[[2,0,0,"Tr","",0],[5,0,0,"Tr","",0],[0,1,0,"Ho","",0],[1,1,0,"Ho","",0],[2,1,0,"Tr","",0],[3,1,0,"Tr","",0],[4,1,0,"Tr","",0],[5,1,0,"Tr","",0],[2,2,0,"Tr","",0],[5,2,0,"Tr","",0],[2,0,1,"Ho","",0],[3,0,1,"Ho","",1],[4,0,1,"Ho","",1],[5,0,1,"Ho","",0],[1,1,1,"Ho","",0],[2,1,1,"Ho","",0],[3,1,1,"Ho","",0],[4,1,1,"Ho","",0],[5,1,1,"Ho","",0],[2,2,1,"Ho","",0],[3,2,1,"Ho","",1],[4,2,1,"Ho","",1],[5,2,1,"Ho","",0],[2,1,2,"La","",0],[3,1,2,"La","",0],[4,1,2,"La","",0],[5,1,2,"Ho","",0],[5,1,3,"Ho","",0],[5,1,4,"Ho","",0],[6,1,4,"Mo",">",1]]},{"id":"perrito","nombre":"Perrito","resumen":"Un perrito café con patas blancas y la cola parada.","dificultad":"Muy fácil","ancho":6,"fondo":3,"niveles":[{"titulo":"Las patas y la panza","nota":"Las patas son de abedul y la panza, de tronco. Todos van parados."},{"titulo":"El cuerpo","nota":"Pon primero la fila de en medio. La cola se pega de lado, al final."},{"titulo":"El hocico y la cola","nota":"La nariz es un abedul acostado: los anillos miran a la derecha."},{"titulo":"Los ojos","nota":"Los ojos son troncos acostados: los anillos miran a la derecha."},{"titulo":"Las orejas","nota":""}],"cubos":[[1,0,0,"Ab","",0],[4,0,0,"Ab","",0],[1,1,0,"Tr","",0],[2,1,0,"Tr","",0],[3,1,0,"Tr","",0],[4,1,0,"Tr","",0],[1,2,0,"Ab","",0],[4,2,0,"Ab","",0],[1,0,1,"Tr","-",0],[2,0,1,"Tr","-",1],[3,0,1,"Tr","-",1],[4,0,1,"Ab","",0],[0,1,1,"Tr","-",1],[1,1,1,"Tr","-",0],[2,1,1,"Tr","-",0],[3,1,1,"Tr","-",0],[4,1,1,"Ab","",0],[1,2,1,"Tr","-",0],[2,2,1,"Tr","-",1],[3,2,1,"Tr","-",1],[4,2,1,"Ab","",0],[3,0,2,"Tr","-",0],[4,0,2,"Ab","",0],[0,1,2,"Ab","",0],[3,1,2,"Tr","-",0],[4,1,2,"Ab","",0],[5,1,2,"Ab","-",1],[3,2,2,"Tr","-",0],[4,2,2,"Ab","",0],[3,0,3,"Tr","-",0],[4,0,3,"Tr","-",0],[3,1,3,"Tr","-",0],[4,1,3,"Ab","|",0],[3,2,3,"Tr","-",0],[4,2,3,"Tr","-",0],[3,0,4,"La","",0],[3,2,4,"La","",0]]},{"id":"robot","nombre":"Robot","resumen":"Un robot de piedra con ojos redondos y un foco en la cabeza.","dificultad":"Fácil","ancho":5,"fondo":2,"niveles":[{"titulo":"Los pies","nota":""},{"titulo":"Las piernas","nota":""},{"titulo":"La cintura","nota":"Pon primero las orillas y al final el centro."},{"titulo":"La panza y las manos","nota":"El cofre es su panel de botones. Las manos se pegan de lado."},{"titulo":"Los hombros","nota":""},{"titulo":"La boca","nota":"El ladrillo es la boca."},{"titulo":"Los ojos","nota":"Los ojos son troncos acostados: los anillos miran hacia ti."},{"titulo":"El foco","nota":""}],"cubos":[[1,0,0,"Pi","",0],[3,0,0,"Pi","",0],[1,1,0,"Pi","",0],[3,1,0,"Pi","",0],[1,0,1,"Tr","",0],[3,0,1,"Tr","",0],[1,1,1,"Tr","",0],[3,1,1,"Tr","",0],[1,0,2,"Pi","",0],[2,0,2,"Pi","",1],[3,0,2,"Pi","",0],[1,1,2,"Pi","",0],[2,1,2,"Pi","",1],[3,1,2,"Pi","",0],[1,0,3,"Pi","",0],[2,0,3,"Pi","",0],[3,0,3,"Pi","",0],[0,1,3,"Tr","",1],[1,1,3,"Pi","",0],[2,1,3,"Co","v",0],[3,1,3,"Pi","",0],[4,1,3,"Tr","",1],[1,0,4,"Pi","",0],[2,0,4,"Pi","",0],[3,0,4,"Pi","",0],[0,1,4,"Tr","",0],[1,1,4,"Pi","",0],[2,1,4,"Pi","",0],[3,1,4,"Pi","",0],[4,1,4,"Tr","",0],[1,0,5,"Ab","",0],[2,0,5,"Ab","",0],[3,0,5,"Ab","",0],[1,1,5,"Ab","",0],[2,1,5,"La","",0],[3,1,5,"Ab","",0],[1,0,6,"Ab","",0],[2,0,6,"Ab","",0],[3,0,6,"Ab","",0],[1,1,6,"Tr","|",0],[2,1,6,"Ab","",0],[3,1,6,"Tr","|",0],[2,1,7,"Ca","v",0]]},{"id":"camioneta","nombre":"Camioneta","resumen":"Una camioneta roja con llantas de tronco y carga atrás.","dificultad":"Fácil","ancho":7,"fondo":3,"niveles":[{"titulo":"Las llantas","nota":"Las llantas son troncos acostados: los anillos miran hacia ti."},{"titulo":"La caja y el frente","nota":"Las calabazas son los faros. Empieza por la fila de en medio."},{"titulo":"La cabina y la carga","nota":""},{"titulo":"El techo","nota":""}],"cubos":[[1,0,0,"Tr","|",0],[5,0,0,"Tr","|",0],[0,1,0,"Pi","",0],[1,1,0,"Pi","",0],[2,1,0,"Pi","",0],[3,1,0,"Pi","",0],[4,1,0,"Pi","",0],[5,1,0,"Pi","",0],[6,1,0,"Pi","",0],[1,2,0,"Tr","|",0],[5,2,0,"Tr","|",0],[0,0,1,"Tr","-",1],[1,0,1,"Tr","-",0],[2,0,1,"Tr","-",1],[3,0,1,"Tr","-",1],[4,0,1,"La","",1],[5,0,1,"La","",0],[6,0,1,"Ca",">",1],[0,1,1,"Tr","-",0],[1,1,1,"Tr","-",0],[2,1,1,"Tr","-",0],[3,1,1,"Tr","-",0],[4,1,1,"La","",0],[5,1,1,"La","",0],[6,1,1,"La","",0],[0,2,1,"Tr","-",1],[1,2,1,"Tr","-",0],[2,2,1,"Tr","-",1],[3,2,1,"Tr","-",1],[4,2,1,"La","",1],[5,2,1,"La","",0],[6,2,1,"Ca",">",1],[0,0,2,"Ho","",0],[2,0,2,"Ho","",0],[4,0,2,"La","",0],[5,0,2,"Ve","",0],[4,1,2,"La","",0],[5,1,2,"Ve","",0],[0,2,2,"Co","v",0],[2,2,2,"Aj","v",0],[4,2,2,"La","",0],[5,2,2,"Ve","",0],[4,0,3,"La","",0],[5,0,3,"La","",0],[4,1,3,"La","",0],[5,1,3,"La","",0],[4,2,3,"La","",0],[5,2,3,"La","",0]]},{"id":"barco-de-vela","nombre":"Barco de vela","resumen":"Un barco de troncos con vela blanca y su capitán.","dificultad":"Fácil","ancho":7,"fondo":5,"niveles":[{"titulo":"El mar y el fondo del barco","nota":"Pon primero los troncos y luego rodéalos de agua."},{"titulo":"Los lados y el piso","nota":"El ladrillo es el piso. La punta del barco va a la derecha."},{"titulo":"El palo y el capitán","nota":"El capitán va en la punta, viendo el mar."},{"titulo":"La vela","nota":"La vela se pega a los dos lados del palo."},{"titulo":"Más vela","nota":""},{"titulo":"Todavía más vela","nota":""},{"titulo":"La bandera","nota":""}],"cubos":[[0,0,0,"Ag","",0],[1,0,0,"Ag","",0],[2,0,0,"Ag","",0],[3,0,0,"Ag","",0],[4,0,0,"Ag","",0],[5,0,0,"Ag","",0],[6,0,0,"Ag","",0],[0,1,0,"Ag","",0],[1,1,0,"Tr","-",0],[2,1,0,"Tr","-",0],[3,1,0,"Tr","-",0],[4,1,0,"Tr","-",0],[5,1,0,"Tr","-",0],[6,1,0,"Ag","",0],[0,2,0,"Ag","",0],[1,2,0,"Tr","-",0],[2,2,0,"Tr","-",0],[3,2,0,"Tr","-",0],[4,2,0,"Tr","-",0],[5,2,0,"Tr","-",0],[6,2,0,"Ag","",0],[0,3,0,"Ag","",0],[1,3,0,"Tr","-",0],[2,3,0,"Tr","-",0],[3,3,0,"Tr","-",0],[4,3,0,"Tr","-",0],[5,3,0,"Tr","-",0],[6,3,0,"Ag","",0],[0,4,0,"Ag","",0],[1,4,0,"Ag","",0],[2,4,0,"Ag","",0],[3,4,0,"Ag","",0],[4,4,0,"Ag","",0],[5,4,0,"Ag","",0],[6,4,0,"Ag","",0],[1,1,1,"Tr","-",0],[2,1,1,"Tr","-",0],[3,1,1,"Tr","-",0],[4,1,1,"Tr","-",0],[1,2,1,"Tr","-",0],[2,2,1,"La","",0],[3,2,1,"La","",0],[4,2,1,"La","",0],[5,2,1,"Tr","-",0],[6,2,1,"Tr","-",0],[1,3,1,"Tr","-",0],[2,3,1,"Tr","-",0],[3,3,1,"Tr","-",0],[4,3,1,"Tr","-",0],[1,1,2,"Tr","",0],[1,2,2,"Tr","",0],[3,2,2,"Tr","",0],[5,2,2,"St",">",0],[1,3,2,"Tr","",0],[3,1,3,"Ab","|",1],[3,2,3,"Tr","",0],[3,3,3,"Ab","|",1],[3,1,4,"Ab","|",0],[3,2,4,"Ab","|",0],[3,3,4,"Ab","|",0],[3,1,5,"Ab","|",0],[3,2,5,"Ab","|",0],[3,3,5,"Ab","|",0],[3,2,6,"La","",0]]},{"id":"cohete","nombre":"Cohete","resumen":"Un cohete blanco con punta roja, listo para despegar.","dificultad":"Fácil","ancho":5,"fondo":5,"niveles":[{"titulo":"La pista","nota":""},{"titulo":"Los motores y el astronauta","nota":"El cohete es de abedul y los motores de afuera, de ladrillo."},{"titulo":"Otra vez motores","nota":""},{"titulo":"El cuerpo","nota":""},{"titulo":"Las ventanas","nota":""},{"titulo":"Más cuerpo","nota":""},{"titulo":"La punta roja","nota":""},{"titulo":"La puntita","nota":""}],"cubos":[[0,0,0,"Pi","",0],[1,0,0,"Pi","",0],[2,0,0,"Pi","",0],[3,0,0,"Pi","",0],[4,0,0,"Pi","",0],[0,1,0,"Pi","",0],[1,1,0,"Pi","",0],[2,1,0,"Pi","",0],[3,1,0,"Pi","",0],[4,1,0,"Pi","",0],[0,2,0,"Pi","",0],[1,2,0,"Pi","",0],[2,2,0,"La","",0],[3,2,0,"Pi","",0],[4,2,0,"Pi","",0],[0,3,0,"Pi","",0],[1,3,0,"Pi","",0],[2,3,0,"Pi","",0],[3,3,0,"Pi","",0],[4,3,0,"Pi","",0],[0,4,0,"Pi","",0],[1,4,0,"Pi","",0],[2,4,0,"Pi","",0],[3,4,0,"Pi","",0],[4,4,0,"Pi","",0],[2,0,1,"La","",0],[2,1,1,"Ab","",0],[0,2,1,"La","",0],[1,2,1,"Ab","",0],[2,2,1,"Ab","",0],[3,2,1,"Ab","",0],[4,2,1,"La","",0],[2,3,1,"Ab","",0],[0,4,1,"St","v",0],[2,4,1,"La","",0],[2,0,2,"La","",0],[2,1,2,"Ab","",0],[0,2,2,"La","",0],[1,2,2,"Ab","",0],[2,2,2,"Ab","",0],[3,2,2,"Ab","",0],[4,2,2,"La","",0],[2,3,2,"Ab","",0],[2,4,2,"La","",0],[2,1,3,"Ab","",0],[1,2,3,"Ab","",0],[2,2,3,"Ab","",0],[3,2,3,"Ab","",0],[2,3,3,"Ab","",0],[2,1,4,"Ab","",0],[1,2,4,"Ve","",0],[2,2,4,"Ab","",0],[3,2,4,"Ve","",0],[2,3,4,"Ve","",0],[2,1,5,"Ab","",0],[1,2,5,"Ab","",0],[2,2,5,"Ab","",0],[3,2,5,"Ab","",0],[2,3,5,"Ab","",0],[2,1,6,"La","",0],[1,2,6,"La","",0],[2,2,6,"La","",0],[3,2,6,"La","",0],[2,3,6,"La","",0],[2,2,7,"La","",0]]},{"id":"faro","nombre":"Faro","resumen":"Un faro de rayas en una isla, con un monstruo marino.","dificultad":"Fácil","ancho":6,"fondo":6,"niveles":[{"titulo":"El mar y la isla","nota":""},{"titulo":"La puerta y los vecinos","nota":"El monstruo sale del agua."},{"titulo":"Raya blanca","nota":""},{"titulo":"Raya roja","nota":""},{"titulo":"Otra raya blanca","nota":""},{"titulo":"Otra raya roja","nota":""},{"titulo":"La luz","nota":""},{"titulo":"El techo","nota":""}],"cubos":[[0,0,0,"Ag","",0],[1,0,0,"Ag","",0],[2,0,0,"Ag","",0],[3,0,0,"Ag","",0],[4,0,0,"Ag","",0],[5,0,0,"Ag","",0],[0,1,0,"Ag","",0],[1,1,0,"Pi","",0],[2,1,0,"Pi","",0],[3,1,0,"Pi","",0],[4,1,0,"Pi","",0],[5,1,0,"Ag","",0],[0,2,0,"Ag","",0],[1,2,0,"Pi","",0],[2,2,0,"Pi","",0],[3,2,0,"Pi","",0],[4,2,0,"Pi","",0],[5,2,0,"Ag","",0],[0,3,0,"Ag","",0],[1,3,0,"Pi","",0],[2,3,0,"Pi","",0],[3,3,0,"Pi","",0],[4,3,0,"Pi","",0],[5,3,0,"Ag","",0],[0,4,0,"Ag","",0],[1,4,0,"Pi","",0],[2,4,0,"Pi","",0],[3,4,0,"Pi","",0],[4,4,0,"Pi","",0],[5,4,0,"Ag","",0],[0,5,0,"Ag","",0],[1,5,0,"Ag","",0],[2,5,0,"Ag","",0],[3,5,0,"Ag","",0],[4,5,0,"Ag","",0],[5,5,0,"Ag","",0],[2,2,1,"La","",0],[3,2,1,"La","",0],[2,3,1,"Pu","v",0],[3,3,1,"La","",0],[1,4,1,"St","v",0],[5,5,1,"Mo","v",0],[2,2,2,"Ab","",0],[3,2,2,"Ab","",0],[2,3,2,"Ab","",0],[3,3,2,"Ab","",0],[2,2,3,"La","",0],[3,2,3,"La","",0],[2,3,3,"La","",0],[3,3,3,"La","",0],[2,2,4,"Ab","",0],[3,2,4,"Ab","",0],[2,3,4,"Ab","",0],[3,3,4,"Ab","",0],[2,2,5,"La","",0],[3,2,5,"La","",0],[2,3,5,"La","",0],[3,3,5,"La","",0],[2,2,6,"Ab","",0],[3,2,6,"Ve","",0],[2,3,6,"Ve","",0],[3,3,6,"Ve","",0],[2,2,7,"La","",0],[3,2,7,"La","",0],[2,3,7,"La","",0],[3,3,7,"La","",0]]},{"id":"cabana-con-alberca","nombre":"Cabaña con alberca","resumen":"Cabaña de troncos con techo de ladrillo, árbol grande y alberca con trampolín.","dificultad":"Fácil","ancho":9,"fondo":9,"niveles":[{"titulo":"Pasto, piso y alberca","nota":"Empieza por la alberca y luego rodéala de piedra. El abedul acostado es el piso de la cabaña."},{"titulo":"Primera fila de paredes","nota":"Las esquinas van con el tronco parado y las paredes con el tronco acostado."},{"titulo":"Ventanas y trampolín","nota":"La punta del trampolín se sostiene de lado: ponla al final."},{"titulo":"Última fila de paredes","nota":"Aquí empieza la copa del árbol: pon el tronco y luego pégale las hojas de lado."},{"titulo":"Techo, parte de abajo","nota":"Primero las orillas, que se apoyan en las paredes, y al final el centro. Si se cae, rellena la casa por dentro con los troncos que sobran."},{"titulo":"Techo, parte de arriba","nota":""},{"titulo":"Chimenea y punta del árbol","nota":""}],"cubos":[[0,0,0,"Pa","",0],[1,0,0,"Pa","",0],[2,0,0,"Pa","",0],[3,0,0,"Pa","",0],[4,0,0,"Pa","",0],[5,0,0,"Pa","",0],[6,0,0,"Pa","",0],[7,0,0,"Pa","",0],[8,0,0,"Pa","",0],[0,1,0,"Pa","",0],[1,1,0,"Ab","-",0],[2,1,0,"Ab","-",0],[3,1,0,"Ab","-",0],[4,1,0,"Pa","",0],[5,1,0,"Pa","",0],[6,1,0,"Pa","",0],[7,1,0,"Pa","",0],[8,1,0,"Pa","",0],[0,2,0,"Pa","",0],[1,2,0,"Ab","-",0],[2,2,0,"Ab","-",0],[3,2,0,"Ab","-",0],[4,2,0,"Pa","",0],[5,2,0,"Pa","",0],[6,2,0,"Pa","",0],[7,2,0,"Pa","",0],[8,2,0,"Pa","",0],[0,3,0,"Pa","",0],[1,3,0,"Pa","",0],[2,3,0,"Pa","",0],[3,3,0,"Pa","",0],[4,3,0,"Pa","",0],[5,3,0,"Pa","",0],[6,3,0,"Pa","",0],[7,3,0,"Pa","",0],[8,3,0,"Pa","",0],[0,4,0,"Pa","",0],[1,4,0,"Pa","",0],[2,4,0,"Pi","",0],[3,4,0,"Pi","",0],[4,4,0,"Pi","",0],[5,4,0,"Pi","",0],[6,4,0,"Pi","",0],[7,4,0,"Pi","",0],[8,4,0,"Pi","",0],[0,5,0,"Pa","",0],[1,5,0,"Pa","",0],[2,5,0,"Pi","",0],[3,5,0,"Pi","",0],[4,5,0,"Ag","",0],[5,5,0,"Ag","",0],[6,5,0,"Ag","",0],[7,5,0,"Ag","",0],[8,5,0,"Pi","",0],[0,6,0,"Pa","",0],[1,6,0,"Pa","",0],[2,6,0,"Pi","",0],[3,6,0,"Pi","",0],[4,6,0,"Ag","",0],[5,6,0,"Ag","",0],[6,6,0,"Ag","",0],[7,6,0,"Ag","",0],[8,6,0,"Pi","",0],[0,7,0,"Pa","",0],[1,7,0,"Pa","",0],[2,7,0,"Pi","",0],[3,7,0,"Pi","",0],[4,7,0,"Ag","",0],[5,7,0,"Ag","",0],[6,7,0,"Ag","",0],[7,7,0,"Ag","",0],[8,7,0,"Pi","",0],[0,8,0,"Pa","",0],[1,8,0,"Pa","",0],[2,8,0,"Pi","",0],[3,8,0,"Pi","",0],[4,8,0,"Pi","",0],[5,8,0,"Pi","",0],[6,8,0,"Pi","",0],[7,8,0,"Pi","",0],[8,8,0,"Pi","",0],[0,0,1,"Tr","",0],[1,0,1,"Tr","-",0],[2,0,1,"Tr","-",0],[3,0,1,"Tr","-",0],[4,0,1,"Tr","",0],[0,1,1,"Tr","|",0],[1,1,1,"Co","v",0],[4,1,1,"Tr","|",0],[7,1,1,"Tr","",0],[0,2,1,"Tr","|",0],[4,2,1,"Tr","|",0],[0,3,1,"Tr","",0],[1,3,1,"Tr","-",0],[2,3,1,"Pu","v",0],[3,3,1,"Tr","-",0],[4,3,1,"Tr","",0],[0,4,1,"Ca","v",0],[5,4,1,"Fe","v",0],[7,4,1,"Ab","",0],[1,5,1,"Aj","v",0],[0,6,1,"Ca","v",0],[0,8,1,"Ca","v",0],[0,0,2,"Tr","",0],[1,0,2,"Tr","-",0],[2,0,2,"Tr","-",0],[3,0,2,"Tr","-",0],[4,0,2,"Tr","",0],[0,1,2,"Tr","|",0],[4,1,2,"Tr","|",0],[7,1,2,"Tr","",0],[0,2,2,"Tr","|",0],[4,2,2,"Ve","",0],[0,3,2,"Tr","",0],[1,3,2,"Ve","",0],[2,3,2,"Tr","-",0],[3,3,2,"Ve","",0],[4,3,2,"Tr","",0],[7,4,2,"Ab","|",0],[7,5,2,"Ab","|",1],[0,0,3,"Tr","",0],[1,0,3,"Tr","-",0],[2,0,3,"Tr","-",0],[3,0,3,"Tr","-",0],[4,0,3,"Tr","",0],[7,0,3,"Ho","",1],[0,1,3,"Tr","|",0],[4,1,3,"Tr","|",0],[6,1,3,"Ho","",1],[7,1,3,"Tr","",0],[8,1,3,"Ho","",1],[0,2,3,"Tr","|",0],[4,2,3,"Tr","|",0],[7,2,3,"Ho","",1],[0,3,3,"Tr","",0],[1,3,3,"Tr","-",0],[2,3,3,"Tr","-",0],[3,3,3,"Tr","-",0],[4,3,3,"Tr","",0],[7,4,3,"St","v",0],[0,0,4,"La","",0],[1,0,4,"La","",0],[2,0,4,"La","",0],[3,0,4,"La","",0],[4,0,4,"La","",0],[6,0,4,"Ho","",1],[7,0,4,"Ho","",0],[8,0,4,"Ho","",1],[0,1,4,"Tr","-",0],[1,1,4,"Tr","-",1],[2,1,4,"Tr","-",1],[3,1,4,"Tr","-",1],[4,1,4,"Tr","-",0],[6,1,4,"Ho","",0],[7,1,4,"Tr","",0],[8,1,4,"Ho","",0],[0,2,4,"Tr","-",0],[1,2,4,"Tr","-",1],[2,2,4,"Tr","-",1],[3,2,4,"Tr","-",1],[4,2,4,"Tr","-",0],[6,2,4,"Ho","",1],[7,2,4,"Ho","",0],[8,2,4,"Ho","",1],[0,3,4,"La","",0],[1,3,4,"La","",0],[2,3,4,"La","",0],[3,3,4,"La","",0],[4,3,4,"La","",0],[7,0,5,"Ho","",0],[0,1,5,"La","",0],[1,1,5,"La","",0],[2,1,5,"La","",0],[3,1,5,"La","",0],[4,1,5,"La","",0],[6,1,5,"Ho","",0],[7,1,5,"Ho","",0],[8,1,5,"Ho","",0],[0,2,5,"La","",0],[1,2,5,"La","",0],[2,2,5,"La","",0],[3,2,5,"La","",0],[4,2,5,"La","",0],[7,2,5,"Ho","",0],[1,1,6,"Pi","",0],[7,1,6,"Ho","",0]]},{"id":"castillo-con-foso","nombre":"Castillo con foso","resumen":"Murallas de piedra y ladrillo, cuatro torres de abedul, foso de agua y una torre central.","dificultad":"Intermedio","ancho":9,"fondo":9,"niveles":[{"titulo":"Pasto y foso","nota":"El agua rodea el castillo por tres lados. El tronco acostado es el puente."},{"titulo":"Muralla de piedra","nota":"Las esquinas son torres de abedul parado. Los cofres se miran uno al otro."},{"titulo":"Muralla de ladrillo","nota":""},{"titulo":"Almenas y ventanas","nota":"Las almenas son los cubitos salteados de arriba de la muralla."},{"titulo":"Torres más altas","nota":""},{"titulo":"Monstruos guardianes y techo","nota":"El tronco del centro del techo va al final. Si se cae, rellena la torre por dentro con los troncos que sobran."},{"titulo":"El rey en lo alto","nota":""}],"cubos":[[0,0,0,"Ag","",0],[1,0,0,"Pa","",0],[2,0,0,"Pa","",0],[3,0,0,"Pa","",0],[4,0,0,"Pa","",0],[5,0,0,"Pa","",0],[6,0,0,"Pa","",0],[7,0,0,"Pa","",0],[8,0,0,"Ag","",0],[0,1,0,"Ag","",0],[1,1,0,"Pa","",0],[2,1,0,"Pa","",0],[3,1,0,"Pa","",0],[4,1,0,"Pa","",0],[5,1,0,"Pa","",0],[6,1,0,"Pa","",0],[7,1,0,"Pa","",0],[8,1,0,"Ag","",0],[0,2,0,"Ag","",0],[1,2,0,"Pa","",0],[2,2,0,"Pa","",0],[3,2,0,"Pa","",0],[4,2,0,"Pa","",0],[5,2,0,"Pa","",0],[6,2,0,"Pa","",0],[7,2,0,"Pa","",0],[8,2,0,"Ag","",0],[0,3,0,"Ag","",0],[1,3,0,"Pa","",0],[2,3,0,"Pa","",0],[3,3,0,"Pa","",0],[4,3,0,"Pa","",0],[5,3,0,"Pa","",0],[6,3,0,"Pa","",0],[7,3,0,"Pa","",0],[8,3,0,"Ag","",0],[0,4,0,"Ag","",0],[1,4,0,"Pa","",0],[2,4,0,"Pa","",0],[3,4,0,"Pa","",0],[4,4,0,"Pa","",0],[5,4,0,"Pa","",0],[6,4,0,"Pa","",0],[7,4,0,"Pa","",0],[8,4,0,"Ag","",0],[0,5,0,"Ag","",0],[1,5,0,"Pa","",0],[2,5,0,"Pa","",0],[3,5,0,"Pa","",0],[4,5,0,"Pa","",0],[5,5,0,"Pa","",0],[6,5,0,"Pa","",0],[7,5,0,"Pa","",0],[8,5,0,"Ag","",0],[0,6,0,"Ag","",0],[1,6,0,"Pa","",0],[2,6,0,"Pa","",0],[3,6,0,"Pa","",0],[4,6,0,"Pa","",0],[5,6,0,"Pa","",0],[6,6,0,"Pa","",0],[7,6,0,"Pa","",0],[8,6,0,"Ag","",0],[0,7,0,"Ag","",0],[1,7,0,"Ag","",0],[2,7,0,"Ag","",0],[3,7,0,"Ag","",0],[4,7,0,"Tr","|",0],[5,7,0,"Ag","",0],[6,7,0,"Ag","",0],[7,7,0,"Ag","",0],[8,7,0,"Ag","",0],[0,8,0,"Pa","",0],[1,8,0,"Pa","",0],[2,8,0,"Pa","",0],[3,8,0,"Pa","",0],[4,8,0,"Tr","|",0],[5,8,0,"Pa","",0],[6,8,0,"Pa","",0],[7,8,0,"Pa","",0],[8,8,0,"Pa","",0],[1,0,1,"Ab","",0],[2,0,1,"Pi","",0],[3,0,1,"Pi","",0],[4,0,1,"Pi","",0],[5,0,1,"Pi","",0],[6,0,1,"Pi","",0],[7,0,1,"Ab","",0],[1,1,1,"Pi","",0],[3,1,1,"Tr","",0],[4,1,1,"Tr","-",0],[5,1,1,"Tr","",0],[7,1,1,"Pi","",0],[1,2,1,"Pi","",0],[3,2,1,"Tr","|",0],[5,2,1,"Tr","|",0],[7,2,1,"Pi","",0],[1,3,1,"Pi","",0],[3,3,1,"Tr","",0],[4,3,1,"Pu","v",0],[5,3,1,"Tr","",0],[7,3,1,"Pi","",0],[1,4,1,"Pi","",0],[7,4,1,"Pi","",0],[1,5,1,"Pi","",0],[2,5,1,"Co",">",0],[6,5,1,"Co","<",0],[7,5,1,"Pi","",0],[1,6,1,"Ab","",0],[2,6,1,"Pi","",0],[3,6,1,"Pi","",0],[4,6,1,"Pu","v",0],[5,6,1,"Pi","",0],[6,6,1,"Pi","",0],[7,6,1,"Ab","",0],[1,8,1,"Ca","v",0],[3,8,1,"St","v",0],[5,8,1,"Fe","v",0],[7,8,1,"Ca","v",0],[1,0,2,"Ab","",0],[2,0,2,"La","",0],[3,0,2,"La","",0],[4,0,2,"La","",0],[5,0,2,"La","",0],[6,0,2,"La","",0],[7,0,2,"Ab","",0],[1,1,2,"La","",0],[3,1,2,"Tr","",0],[4,1,2,"Tr","-",0],[5,1,2,"Tr","",0],[7,1,2,"La","",0],[1,2,2,"La","",0],[3,2,2,"Tr","|",0],[5,2,2,"Tr","|",0],[7,2,2,"La","",0],[1,3,2,"La","",0],[3,3,2,"Tr","",0],[4,3,2,"Tr","-",0],[5,3,2,"Tr","",0],[7,3,2,"La","",0],[1,4,2,"La","",0],[7,4,2,"La","",0],[1,5,2,"La","",0],[7,5,2,"La","",0],[1,6,2,"Ab","",0],[2,6,2,"La","",0],[3,6,2,"La","",0],[4,6,2,"La","",0],[5,6,2,"La","",0],[6,6,2,"La","",0],[7,6,2,"Ab","",0],[1,0,3,"Ab","",0],[3,0,3,"Pi","",0],[5,0,3,"Pi","",0],[7,0,3,"Ab","",0],[3,1,3,"Tr","",0],[4,1,3,"Tr","-",0],[5,1,3,"Tr","",0],[1,2,3,"La","",0],[3,2,3,"Ve","",0],[5,2,3,"Ve","",0],[7,2,3,"La","",0],[3,3,3,"Tr","",0],[4,3,3,"Ve","",0],[5,3,3,"Tr","",0],[1,4,3,"La","",0],[7,4,3,"La","",0],[1,6,3,"Ab","",0],[3,6,3,"Pi","",0],[5,6,3,"Pi","",0],[7,6,3,"Ab","",0],[1,0,4,"Ab","",0],[7,0,4,"Ab","",0],[3,1,4,"Tr","",0],[4,1,4,"Tr","-",0],[5,1,4,"Tr","",0],[3,2,4,"Tr","|",0],[5,2,4,"Tr","|",0],[3,3,4,"Tr","",0],[4,3,4,"Tr","-",0],[5,3,4,"Tr","",0],[1,6,4,"Ab","",0],[7,6,4,"Ab","",0],[1,0,5,"Mo","<",0],[7,0,5,"Mo",">",0],[3,1,5,"Tr","-",0],[4,1,5,"Tr","-",0],[5,1,5,"Tr","-",0],[3,2,5,"Tr","-",0],[4,2,5,"Tr","-",1],[5,2,5,"Tr","-",0],[3,3,5,"Tr","-",0],[4,3,5,"Tr","-",0],[5,3,5,"Tr","-",0],[1,6,5,"Mo","v",0],[7,6,5,"Mo","v",0],[3,1,6,"Ab","",0],[5,1,6,"Ab","",0],[3,3,6,"Ab","",0],[4,3,6,"St","v",0],[5,3,6,"Ab","",0]]},{"id":"aldea-con-pozo","nombre":"Aldea con pozo","resumen":"Dos casitas distintas, camino de troncos, pozo, arroyo, un árbol y sus vecinos.","dificultad":"Intermedio","ancho":9,"fondo":9,"niveles":[{"titulo":"Pasto, camino y arroyo","nota":"El camino son troncos parados: se ven los anillos. El agua es el fondo del pozo."},{"titulo":"Paredes, pozo y vecinos","nota":"La casa de la izquierda es de tronco y la de la derecha, de abedul."},{"titulo":"Más paredes","nota":""},{"titulo":"Techos y copa del árbol","nota":"En cada techo, primero las orillas y al final el centro. Si se cae, rellena la casa por dentro con los troncos que sobran."},{"titulo":"Puntas de los techos","nota":""},{"titulo":"Chimenea y más hojas","nota":""},{"titulo":"La punta del árbol","nota":""}],"cubos":[[0,0,0,"Pa","",0],[1,0,0,"Pa","",0],[2,0,0,"Pa","",0],[3,0,0,"Pa","",0],[4,0,0,"Pa","",0],[5,0,0,"Pa","",0],[6,0,0,"Pa","",0],[7,0,0,"Pa","",0],[8,0,0,"Pa","",0],[0,1,0,"Pa","",0],[1,1,0,"Pa","",0],[2,1,0,"Pa","",0],[3,1,0,"Pa","",0],[4,1,0,"Pa","",0],[5,1,0,"Pa","",0],[6,1,0,"Pa","",0],[7,1,0,"Pa","",0],[8,1,0,"Pa","",0],[0,2,0,"Pa","",0],[1,2,0,"Pa","",0],[2,2,0,"Pa","",0],[3,2,0,"Pa","",0],[4,2,0,"Pa","",0],[5,2,0,"Pa","",0],[6,2,0,"Pa","",0],[7,2,0,"Pa","",0],[8,2,0,"Pa","",0],[0,3,0,"Pa","",0],[1,3,0,"Pa","",0],[2,3,0,"Pa","",0],[3,3,0,"Pa","",0],[4,3,0,"Pa","",0],[5,3,0,"Pa","",0],[6,3,0,"Tr","",0],[7,3,0,"Pa","",0],[8,3,0,"Ag","",0],[0,4,0,"Pa","",0],[1,4,0,"Tr","",0],[2,4,0,"Tr","",0],[3,4,0,"Tr","",0],[4,4,0,"Tr","",0],[5,4,0,"Tr","",0],[6,4,0,"Tr","",0],[7,4,0,"Pa","",0],[8,4,0,"Ag","",0],[0,5,0,"Pa","",0],[1,5,0,"Pa","",0],[2,5,0,"Pa","",0],[3,5,0,"Pa","",0],[4,5,0,"Tr","",0],[5,5,0,"Pa","",0],[6,5,0,"Pa","",0],[7,5,0,"Pa","",0],[8,5,0,"Ag","",0],[0,6,0,"Pa","",0],[1,6,0,"Pa","",0],[2,6,0,"Pa","",0],[3,6,0,"Pa","",0],[4,6,0,"Tr","",0],[5,6,0,"Pa","",0],[6,6,0,"Ag","",0],[7,6,0,"Pa","",0],[8,6,0,"Ag","",0],[0,7,0,"Pa","",0],[1,7,0,"Pa","",0],[2,7,0,"Pa","",0],[3,7,0,"Pa","",0],[4,7,0,"Tr","",0],[5,7,0,"Pa","",0],[6,7,0,"Pa","",0],[7,7,0,"Pa","",0],[8,7,0,"Ag","",0],[0,8,0,"Pa","",0],[1,8,0,"Pa","",0],[2,8,0,"Pa","",0],[3,8,0,"Pa","",0],[4,8,0,"Tr","",0],[5,8,0,"Pa","",0],[6,8,0,"Pa","",0],[7,8,0,"Pa","",0],[8,8,0,"Ag","",0],[0,0,1,"Tr","",0],[1,0,1,"Tr","-",0],[2,0,1,"Tr","-",0],[3,0,1,"Tr","",0],[5,0,1,"Ab","",0],[6,0,1,"Ab","-",0],[7,0,1,"Ab","-",0],[8,0,1,"Ab","",0],[0,1,1,"Tr","|",0],[2,1,1,"Co","v",0],[3,1,1,"Tr","|",0],[5,1,1,"Ab","|",0],[7,1,1,"Co","<",0],[8,1,1,"Ab","|",0],[0,2,1,"Tr","|",0],[3,2,1,"Tr","|",0],[4,2,1,"Ca","v",0],[5,2,1,"Ab","",0],[6,2,1,"Pu","v",0],[7,2,1,"Ve","",0],[8,2,1,"Ab","",0],[0,3,1,"Tr","",0],[1,3,1,"Pu","v",0],[2,3,1,"Ve","",0],[3,3,1,"Tr","",0],[0,4,1,"Ca","v",0],[5,5,1,"Pi","",0],[6,5,1,"Pi","",0],[7,5,1,"Pi","",0],[1,6,1,"Tr","",0],[5,6,1,"Pi","",0],[6,6,1,"Ag","",0],[7,6,1,"Pi","",0],[5,7,1,"Pi","",0],[6,7,1,"Pi","",0],[7,7,1,"Pi","",0],[0,8,1,"Aj","v",0],[2,8,1,"Aj","v",0],[3,8,1,"St","v",0],[5,8,1,"Fe","v",0],[7,8,1,"Fe","v",0],[0,0,2,"Tr","",0],[1,0,2,"Tr","-",0],[2,0,2,"Tr","-",0],[3,0,2,"Tr","",0],[5,0,2,"Ab","",0],[6,0,2,"Ab","-",0],[7,0,2,"Ab","-",0],[8,0,2,"Ab","",0],[0,1,2,"Tr","|",0],[3,1,2,"Tr","|",0],[5,1,2,"Ab","|",0],[8,1,2,"Ab","|",0],[0,2,2,"Tr","|",0],[3,2,2,"Tr","|",0],[5,2,2,"Ab","",0],[6,2,2,"Ab","-",0],[7,2,2,"Ab","-",0],[8,2,2,"Ab","",0],[0,3,2,"Tr","",0],[1,3,2,"Tr","-",0],[2,3,2,"Tr","-",0],[3,3,2,"Tr","",0],[1,6,2,"Tr","",0],[5,6,2,"Tr","",0],[7,6,2,"Tr","",0],[0,0,3,"Pi","",0],[1,0,3,"Pi","",0],[2,0,3,"Pi","",0],[3,0,3,"Pi","",0],[5,0,3,"La","",0],[6,0,3,"La","",0],[7,0,3,"La","",0],[8,0,3,"La","",0],[0,1,3,"Tr","-",0],[1,1,3,"Tr","-",1],[2,1,3,"Tr","-",1],[3,1,3,"Tr","-",0],[5,1,3,"Ab","-",0],[6,1,3,"Ab","-",1],[7,1,3,"Ab","-",1],[8,1,3,"Ab","-",0],[0,2,3,"Tr","-",0],[1,2,3,"Tr","-",1],[2,2,3,"Tr","-",1],[3,2,3,"Tr","-",0],[5,2,3,"La","",0],[6,2,3,"La","",0],[7,2,3,"La","",0],[8,2,3,"La","",0],[0,3,3,"Pi","",0],[1,3,3,"Pi","",0],[2,3,3,"Pi","",0],[3,3,3,"Pi","",0],[1,5,3,"Ho","",1],[0,6,3,"Ho","",1],[1,6,3,"Tr","",0],[2,6,3,"Ho","",1],[5,6,3,"Tr","-",0],[6,6,3,"Tr","-",1],[7,6,3,"Tr","-",0],[1,7,3,"Ho","",1],[0,1,4,"Pi","",0],[1,1,4,"Pi","",0],[2,1,4,"Pi","",0],[3,1,4,"Pi","",0],[5,1,4,"La","",0],[6,1,4,"La","",0],[7,1,4,"La","",0],[8,1,4,"La","",0],[0,2,4,"Pi","",0],[1,2,4,"Pi","",0],[2,2,4,"Pi","",0],[3,2,4,"Pi","",0],[0,5,4,"Ho","",1],[1,5,4,"Ho","",0],[2,5,4,"Ho","",1],[0,6,4,"Ho","",0],[1,6,4,"Tr","",0],[2,6,4,"Ho","",0],[6,6,4,"La","",0],[0,7,4,"Ho","",1],[1,7,4,"Ho","",0],[2,7,4,"Ho","",1],[2,1,5,"La","",0],[1,5,5,"Ho","",0],[0,6,5,"Ho","",0],[1,6,5,"Ho","",0],[2,6,5,"Ho","",0],[1,7,5,"Ho","",0],[1,6,6,"Ho","",0]]}]}</script>
+<script type="application/json" id="datos">{"titulo":"Arma con Cubitos","casa":"../","api":"/api/cubitos","piezas":{"Pa":{"nombre":"Pasto","varios":"Cubitos de pasto","color":"#8fc741","tipo":"arriba","cambia":["Ho","Tr","Ab","La"],"como":"Lo verde va hacia arriba.","hay":71},"Ag":{"nombre":"Agua","varios":"Cubitos de agua","color":"#1f9fd8","tipo":"libre","cambia":["Pa","Ab","Pi"],"hay":24},"La":{"nombre":"Ladrillo","varios":"Ladrillos","color":"#b56a35","tipo":"libre","cambia":["Tr","Pi","Ab","Pa"],"como":"Gíralo hasta que las hileras queden acostadas.","hay":24},"Pi":{"nombre":"Piedra","varios":"Piedras","color":"#cdd6da","tipo":"libre","cambia":["Ab","Tr","La","Pa"],"hay":24},"Ho":{"nombre":"Hoja","varios":"Hojas","color":"#2f9e44","tipo":"libre","cambia":["Pa","Tr","Ab"],"hay":18},"Tr":{"nombre":"Tronco","varios":"Troncos","color":"#a8957c","tipo":"tronco","cambia":["Ab","La","Pi","Pa"],"como":"Parado: anillos arriba. Acostado: anillos a los lados.","hay":83},"Ab":{"nombre":"Abedul","varios":"Abedules","color":"#eef1f2","tipo":"tronco","cambia":["Pi","Tr","La","Pa"],"como":"Es el tronco blanco con manchas. Se acomoda igual que el tronco.","hay":24},"Di":{"nombre":"Dinamita","varios":"Cubitos de dinamita","color":"#b8323f","tipo":"libre","cambia":["La","Tr"],"hay":6},"Pu":{"nombre":"Puerta","varios":"Puertas","color":"#d9702f","tipo":"cara","cambia":["Co","Tr","La"],"hay":3},"Ve":{"nombre":"Ventana","varios":"Ventanas","color":"#9fd0de","tipo":"libre","cambia":["Tr","La","Ab","Pi"],"hay":3},"Co":{"nombre":"Cofre","varios":"Cofres","color":"#c98b45","tipo":"cara","cambia":["Pu","La","Tr","Pi"],"hay":3},"Ca":{"nombre":"Calabaza","varios":"Calabazas","color":"#ee8a2e","tipo":"cara","cambia":["Fe","Aj","Mo","La"],"hay":3},"Aj":{"nombre":"Abeja","varios":"Abejas","color":"#f2d541","tipo":"cara","cambia":["Fe","Ca","Mo","La"],"hay":3},"St":{"nombre":"Steve","varios":"Steves","color":"#2b6fb5","tipo":"cara","cambia":["Fe","Aj","Mo","Ca"],"hay":2},"Fe":{"nombre":"Carita feliz","varios":"Caritas felices","color":"#dfe07a","tipo":"cara","cambia":["Aj","Ca","Mo","St"],"como":"La verde amarillenta que sonríe.","hay":3},"Mo":{"nombre":"Monstruo","varios":"Monstruos","color":"#25b58f","tipo":"cara","cambia":["Fe","Ca","Aj"],"como":"El turquesa con dientes.","hay":4}},"planes":[{"id":"gusanito","nombre":"Gusanito","resumen":"Un gusanito verde que va caminando.","dificultad":"Muy fácil","ancho":6,"fondo":1,"niveles":[{"titulo":"La panza","nota":"Deja el hueco: ahí se dobla el gusanito."},{"titulo":"La joroba y la cabeza","nota":"El pasto de en medio se pega de lado: ponlo al final."}],"cubos":[[0,0,0,"Pa","",0],[1,0,0,"Pa","",0],[3,0,0,"Pa","",0],[4,0,0,"Pa","",0],[5,0,0,"Pa","",0],[1,0,1,"Pa","",0],[2,0,1,"Pa","",1],[3,0,1,"Pa","",0],[5,0,1,"Fe",">",0]]},{"id":"semaforo","nombre":"Semáforo","resumen":"Un semáforo para la camioneta: verde, amarillo y rojo.","dificultad":"Muy fácil","ancho":3,"fondo":3,"niveles":[{"titulo":"La base","nota":""},{"titulo":"El poste","nota":""},{"titulo":"Más poste","nota":""},{"titulo":"Verde: avanza","nota":"El monstruo es la luz verde."},{"titulo":"Amarillo: despacio","nota":"La abeja es la luz amarilla."},{"titulo":"Rojo: alto","nota":"El ladrillo es la luz roja."}],"cubos":[[1,0,0,"Tr","|",0],[0,1,0,"Tr","-",0],[1,1,0,"Tr","",0],[2,1,0,"Tr","-",0],[1,2,0,"Tr","|",0],[1,1,1,"Tr","",0],[1,1,2,"Tr","",0],[1,1,3,"Mo","v",0],[1,1,4,"Aj","v",0],[1,1,5,"La","",0]]},{"id":"fogata","nombre":"Fogata","resumen":"Una fogata con troncos para sentarse y dos amigos.","dificultad":"Muy fácil","ancho":5,"fondo":5,"niveles":[{"titulo":"La leña y los asientos","nota":"La leña forma una cruz. Los asientos van alrededor."},{"titulo":"El fuego y los amigos","nota":"La calabaza es el fuego."}],"cubos":[[1,0,0,"Tr","-",0],[2,0,0,"Tr","-",0],[3,0,0,"Tr","-",0],[0,2,0,"Tr","|",0],[2,2,0,"Tr","|",0],[0,3,0,"Tr","|",0],[1,3,0,"Tr","-",0],[2,3,0,"Tr","",0],[3,3,0,"Tr","-",0],[0,4,0,"Tr","|",0],[2,4,0,"Tr","|",0],[2,0,1,"St","v",0],[0,3,1,"Fe",">",0],[2,3,1,"Ca","v",0]]},{"id":"tortuga","nombre":"Tortuga","resumen":"Una tortuga con caparazón de pasto.","dificultad":"Muy fácil","ancho":5,"fondo":5,"niveles":[{"titulo":"Las patas, la cola y la cabeza","nota":"Empieza por el pasto de en medio."},{"titulo":"El caparazón","nota":""}],"cubos":[[1,0,0,"Tr","",0],[3,0,0,"Tr","",0],[1,1,0,"Pa","",0],[2,1,0,"Pa","",0],[3,1,0,"Pa","",0],[0,2,0,"Tr","-",0],[1,2,0,"Pa","",0],[2,2,0,"Pa","",0],[3,2,0,"Pa","",0],[4,2,0,"Fe",">",0],[1,3,0,"Pa","",0],[2,3,0,"Pa","",0],[3,3,0,"Pa","",0],[1,4,0,"Tr","",0],[3,4,0,"Tr","",0],[2,1,1,"Pa","",0],[1,2,1,"Pa","",0],[2,2,1,"Pa","",0],[3,2,1,"Pa","",0],[2,3,1,"Pa","",0]]},{"id":"pino-con-regalos","nombre":"Pino con regalos","resumen":"Un pino con su estrella y regalos abajo.","dificultad":"Muy fácil","ancho":3,"fondo":3,"niveles":[{"titulo":"El tronco y los regalos","nota":"Los regalos van en las esquinas y sostienen las hojas."},{"titulo":"Las hojas de abajo","nota":""},{"titulo":"Más hojas","nota":""},{"titulo":"Todavía más hojas","nota":""},{"titulo":"La punta","nota":""},{"titulo":"La estrella","nota":"La calabaza es la estrella."}],"cubos":[[0,0,0,"La","",0],[2,0,0,"Pi","",0],[1,1,0,"Tr","",0],[0,2,0,"Co","v",0],[2,2,0,"Co",">",0],[0,0,1,"Ho","",0],[1,0,1,"Ho","",1],[2,0,1,"Ho","",0],[0,1,1,"Ho","",1],[1,1,1,"Tr","",0],[2,1,1,"Ho","",1],[0,2,1,"Ho","",0],[1,2,1,"Ho","",1],[2,2,1,"Ho","",0],[1,0,2,"Ho","",0],[0,1,2,"Ho","",0],[1,1,2,"Tr","",0],[2,1,2,"Ho","",0],[1,2,2,"Ho","",0],[1,0,3,"Ho","",0],[0,1,3,"Ho","",0],[1,1,3,"Tr","",0],[2,1,3,"Ho","",0],[1,2,3,"Ho","",0],[1,1,4,"Ho","",0],[1,1,5,"Ca","v",0]]},{"id":"vaquita","nombre":"Vaquita","resumen":"Una vaquita blanca con manchas y nariz de ladrillo.","dificultad":"Muy fácil","ancho":6,"fondo":3,"niveles":[{"titulo":"Las patas y la panza","nota":"Las patas son de tronco y la panza, de abedul. Todos van parados."},{"titulo":"El cuerpo y la cola","nota":"Pon primero la fila de en medio. La cola se pega de lado, al final."},{"titulo":"La cabeza","nota":"Los ojos son troncos acostados: los anillos miran a la derecha. El ladrillo es la nariz."},{"titulo":"Los cuernos","nota":""}],"cubos":[[1,0,0,"Tr","",0],[4,0,0,"Tr","",0],[1,1,0,"Ab","",0],[2,1,0,"Ab","",0],[3,1,0,"Ab","",0],[4,1,0,"Ab","",0],[1,2,0,"Tr","",0],[4,2,0,"Tr","",0],[1,0,1,"Ab","-",0],[2,0,1,"Ab","-",1],[3,0,1,"Ab","-",1],[4,0,1,"Ab","",0],[0,1,1,"Tr","",1],[1,1,1,"Ab","-",0],[2,1,1,"Ab","-",0],[3,1,1,"Ab","-",0],[4,1,1,"Ab","",0],[1,2,1,"Ab","-",0],[2,2,1,"Ab","-",1],[3,2,1,"Ab","-",1],[4,2,1,"Ab","",0],[4,0,2,"Tr","-",0],[4,1,2,"Ab","|",0],[5,1,2,"La","",1],[4,2,2,"Tr","-",0],[4,0,3,"Ab","",0],[4,2,3,"Ab","",0]]},{"id":"dinosaurio","nombre":"Dinosaurio","resumen":"Un dinosaurio verde de cuello largo, con cara chistosa.","dificultad":"Muy fácil","ancho":7,"fondo":3,"niveles":[{"titulo":"Las patas y la cola","nota":"La fila de en medio es la panza y la cola."},{"titulo":"El cuerpo","nota":""},{"titulo":"Los picos y el cuello","nota":"Los picos de la espalda son de ladrillo."},{"titulo":"El cuello","nota":""},{"titulo":"La cabeza","nota":"La cara se pega de lado al cuello."}],"cubos":[[2,0,0,"Tr","",0],[5,0,0,"Tr","",0],[0,1,0,"Ho","",0],[1,1,0,"Ho","",0],[2,1,0,"Tr","",0],[3,1,0,"Tr","",0],[4,1,0,"Tr","",0],[5,1,0,"Tr","",0],[2,2,0,"Tr","",0],[5,2,0,"Tr","",0],[2,0,1,"Ho","",0],[3,0,1,"Ho","",1],[4,0,1,"Ho","",1],[5,0,1,"Ho","",0],[1,1,1,"Ho","",0],[2,1,1,"Ho","",0],[3,1,1,"Ho","",0],[4,1,1,"Ho","",0],[5,1,1,"Ho","",0],[2,2,1,"Ho","",0],[3,2,1,"Ho","",1],[4,2,1,"Ho","",1],[5,2,1,"Ho","",0],[2,1,2,"La","",0],[3,1,2,"La","",0],[4,1,2,"La","",0],[5,1,2,"Ho","",0],[5,1,3,"Ho","",0],[5,1,4,"Ho","",0],[6,1,4,"Mo",">",1]]},{"id":"fuente","nombre":"Fuente","resumen":"Una fuente de troncos con el agua cayendo.","dificultad":"Fácil","ancho":5,"fondo":5,"niveles":[{"titulo":"El agua y la orilla","nota":"Pon primero el agua y luego rodéala de troncos."},{"titulo":"La columna","nota":""},{"titulo":"El agua que cae","nota":"Primero el agua del centro y luego la de los lados."},{"titulo":"El chorro de arriba","nota":""}],"cubos":[[0,0,0,"Tr","",0],[1,0,0,"Tr","-",0],[2,0,0,"Tr","-",0],[3,0,0,"Tr","-",0],[4,0,0,"Tr","",0],[0,1,0,"Tr","|",0],[1,1,0,"Ag","",0],[2,1,0,"Ag","",0],[3,1,0,"Ag","",0],[4,1,0,"Tr","|",0],[0,2,0,"Tr","|",0],[1,2,0,"Ag","",0],[2,2,0,"Ag","",0],[3,2,0,"Ag","",0],[4,2,0,"Tr","|",0],[0,3,0,"Tr","|",0],[1,3,0,"Ag","",0],[2,3,0,"Ag","",0],[3,3,0,"Ag","",0],[4,3,0,"Tr","|",0],[0,4,0,"Tr","",0],[1,4,0,"Tr","-",0],[2,4,0,"Tr","-",0],[3,4,0,"Tr","-",0],[4,4,0,"Tr","",0],[2,2,1,"Tr","",0],[2,1,2,"Ag","",1],[1,2,2,"Ag","",1],[2,2,2,"Ag","",0],[3,2,2,"Ag","",1],[2,3,2,"Ag","",1],[2,2,3,"Ag","",0]]},{"id":"perrito","nombre":"Perrito","resumen":"Un perrito café con patas blancas y la cola parada.","dificultad":"Muy fácil","ancho":6,"fondo":3,"niveles":[{"titulo":"Las patas y la panza","nota":"Las patas son de abedul y la panza, de tronco. Todos van parados."},{"titulo":"El cuerpo","nota":"Pon primero la fila de en medio. La cola se pega de lado, al final."},{"titulo":"El hocico y la cola","nota":"La nariz es un abedul acostado: los anillos miran a la derecha."},{"titulo":"Los ojos","nota":"Los ojos son troncos acostados: los anillos miran a la derecha."},{"titulo":"Las orejas","nota":""}],"cubos":[[1,0,0,"Ab","",0],[4,0,0,"Ab","",0],[1,1,0,"Tr","",0],[2,1,0,"Tr","",0],[3,1,0,"Tr","",0],[4,1,0,"Tr","",0],[1,2,0,"Ab","",0],[4,2,0,"Ab","",0],[1,0,1,"Tr","-",0],[2,0,1,"Tr","-",1],[3,0,1,"Tr","-",1],[4,0,1,"Ab","",0],[0,1,1,"Tr","-",1],[1,1,1,"Tr","-",0],[2,1,1,"Tr","-",0],[3,1,1,"Tr","-",0],[4,1,1,"Ab","",0],[1,2,1,"Tr","-",0],[2,2,1,"Tr","-",1],[3,2,1,"Tr","-",1],[4,2,1,"Ab","",0],[3,0,2,"Tr","-",0],[4,0,2,"Ab","",0],[0,1,2,"Ab","",0],[3,1,2,"Tr","-",0],[4,1,2,"Ab","",0],[5,1,2,"Ab","-",1],[3,2,2,"Tr","-",0],[4,2,2,"Ab","",0],[3,0,3,"Tr","-",0],[4,0,3,"Tr","-",0],[3,1,3,"Tr","-",0],[4,1,3,"Ab","|",0],[3,2,3,"Tr","-",0],[4,2,3,"Tr","-",0],[3,0,4,"La","",0],[3,2,4,"La","",0]]},{"id":"casita-de-pasto","nombre":"Casita de pasto","resumen":"Una casita de troncos con techo de pasto y ventana redonda.","dificultad":"Fácil","ancho":4,"fondo":3,"niveles":[{"titulo":"Las paredes","nota":"Las esquinas van con el tronco parado y las paredes con el tronco acostado."},{"titulo":"La ventana redonda","nota":"La ventana es un tronco acostado: los anillos miran hacia ti."},{"titulo":"El techo","nota":"Primero las orillas y al final el centro."},{"titulo":"La punta del techo","nota":""},{"titulo":"La chimenea","nota":""}],"cubos":[[0,0,0,"Tr","",0],[1,0,0,"Tr","-",0],[2,0,0,"Tr","-",0],[3,0,0,"Tr","",0],[0,1,0,"Tr","|",0],[3,1,0,"Tr","|",0],[0,2,0,"Tr","",0],[1,2,0,"Pu","v",0],[2,2,0,"Tr","-",0],[3,2,0,"Tr","",0],[0,0,1,"Tr","",0],[1,0,1,"Tr","-",0],[2,0,1,"Tr","-",0],[3,0,1,"Tr","",0],[0,1,1,"Tr","|",0],[3,1,1,"Tr","|",0],[0,2,1,"Tr","",0],[1,2,1,"Tr","-",0],[2,2,1,"Tr","|",0],[3,2,1,"Tr","",0],[0,0,2,"Pa","",0],[1,0,2,"Pa","",0],[2,0,2,"Pa","",0],[3,0,2,"Pa","",0],[0,1,2,"Pa","",0],[1,1,2,"Pa","",1],[2,1,2,"Pa","",1],[3,1,2,"Pa","",0],[0,2,2,"Pa","",0],[1,2,2,"Pa","",0],[2,2,2,"Pa","",0],[3,2,2,"Pa","",0],[0,1,3,"Pa","",0],[1,1,3,"Pa","",0],[2,1,3,"Pa","",0],[3,1,3,"Pa","",0],[0,1,4,"La","",0]]},{"id":"robot","nombre":"Robot","resumen":"Un robot de piedra con ojos redondos y un foco en la cabeza.","dificultad":"Fácil","ancho":5,"fondo":2,"niveles":[{"titulo":"Los pies","nota":""},{"titulo":"Las piernas","nota":""},{"titulo":"La cintura","nota":"Pon primero las orillas y al final el centro."},{"titulo":"La panza y las manos","nota":"El cofre es su panel de botones. Las manos se pegan de lado."},{"titulo":"Los hombros","nota":""},{"titulo":"La boca","nota":"El ladrillo es la boca."},{"titulo":"Los ojos","nota":"Los ojos son troncos acostados: los anillos miran hacia ti."},{"titulo":"El foco","nota":""}],"cubos":[[1,0,0,"Pi","",0],[3,0,0,"Pi","",0],[1,1,0,"Pi","",0],[3,1,0,"Pi","",0],[1,0,1,"Tr","",0],[3,0,1,"Tr","",0],[1,1,1,"Tr","",0],[3,1,1,"Tr","",0],[1,0,2,"Pi","",0],[2,0,2,"Pi","",1],[3,0,2,"Pi","",0],[1,1,2,"Pi","",0],[2,1,2,"Pi","",1],[3,1,2,"Pi","",0],[1,0,3,"Pi","",0],[2,0,3,"Pi","",0],[3,0,3,"Pi","",0],[0,1,3,"Tr","",1],[1,1,3,"Pi","",0],[2,1,3,"Co","v",0],[3,1,3,"Pi","",0],[4,1,3,"Tr","",1],[1,0,4,"Pi","",0],[2,0,4,"Pi","",0],[3,0,4,"Pi","",0],[0,1,4,"Tr","",0],[1,1,4,"Pi","",0],[2,1,4,"Pi","",0],[3,1,4,"Pi","",0],[4,1,4,"Tr","",0],[1,0,5,"Ab","",0],[2,0,5,"Ab","",0],[3,0,5,"Ab","",0],[1,1,5,"Ab","",0],[2,1,5,"La","",0],[3,1,5,"Ab","",0],[1,0,6,"Ab","",0],[2,0,6,"Ab","",0],[3,0,6,"Ab","",0],[1,1,6,"Tr","|",0],[2,1,6,"Ab","",0],[3,1,6,"Tr","|",0],[2,1,7,"Ca","v",0]]},{"id":"camioneta","nombre":"Camioneta","resumen":"Una camioneta roja con llantas de tronco y carga atrás.","dificultad":"Fácil","ancho":7,"fondo":3,"niveles":[{"titulo":"Las llantas","nota":"Las llantas son troncos acostados: los anillos miran hacia ti."},{"titulo":"La caja y el frente","nota":"Las calabazas son los faros. Empieza por la fila de en medio."},{"titulo":"La cabina y la carga","nota":""},{"titulo":"El techo","nota":""}],"cubos":[[1,0,0,"Tr","|",0],[5,0,0,"Tr","|",0],[0,1,0,"Pi","",0],[1,1,0,"Pi","",0],[2,1,0,"Pi","",0],[3,1,0,"Pi","",0],[4,1,0,"Pi","",0],[5,1,0,"Pi","",0],[6,1,0,"Pi","",0],[1,2,0,"Tr","|",0],[5,2,0,"Tr","|",0],[0,0,1,"Tr","-",1],[1,0,1,"Tr","-",0],[2,0,1,"Tr","-",1],[3,0,1,"Tr","-",1],[4,0,1,"La","",1],[5,0,1,"La","",0],[6,0,1,"Ca",">",1],[0,1,1,"Tr","-",0],[1,1,1,"Tr","-",0],[2,1,1,"Tr","-",0],[3,1,1,"Tr","-",0],[4,1,1,"La","",0],[5,1,1,"La","",0],[6,1,1,"La","",0],[0,2,1,"Tr","-",1],[1,2,1,"Tr","-",0],[2,2,1,"Tr","-",1],[3,2,1,"Tr","-",1],[4,2,1,"La","",1],[5,2,1,"La","",0],[6,2,1,"Ca",">",1],[0,0,2,"Ho","",0],[2,0,2,"Ho","",0],[4,0,2,"La","",0],[5,0,2,"Ve","",0],[4,1,2,"La","",0],[5,1,2,"Ve","",0],[0,2,2,"Co","v",0],[2,2,2,"Aj","v",0],[4,2,2,"La","",0],[5,2,2,"Ve","",0],[4,0,3,"La","",0],[5,0,3,"La","",0],[4,1,3,"La","",0],[5,1,3,"La","",0],[4,2,3,"La","",0],[5,2,3,"La","",0]]},{"id":"barco-de-vela","nombre":"Barco de vela","resumen":"Un barco de troncos con vela blanca y su capitán.","dificultad":"Fácil","ancho":7,"fondo":5,"niveles":[{"titulo":"El mar y el fondo del barco","nota":"Pon primero los troncos y luego rodéalos de agua."},{"titulo":"Los lados y el piso","nota":"El ladrillo es el piso. La punta del barco va a la derecha."},{"titulo":"El palo y el capitán","nota":"El capitán va en la punta, viendo el mar."},{"titulo":"La vela","nota":"La vela se pega a los dos lados del palo."},{"titulo":"Más vela","nota":""},{"titulo":"Todavía más vela","nota":""},{"titulo":"La bandera","nota":""}],"cubos":[[0,0,0,"Ag","",0],[1,0,0,"Ag","",0],[2,0,0,"Ag","",0],[3,0,0,"Ag","",0],[4,0,0,"Ag","",0],[5,0,0,"Ag","",0],[6,0,0,"Ag","",0],[0,1,0,"Ag","",0],[1,1,0,"Tr","-",0],[2,1,0,"Tr","-",0],[3,1,0,"Tr","-",0],[4,1,0,"Tr","-",0],[5,1,0,"Tr","-",0],[6,1,0,"Ag","",0],[0,2,0,"Ag","",0],[1,2,0,"Tr","-",0],[2,2,0,"Tr","-",0],[3,2,0,"Tr","-",0],[4,2,0,"Tr","-",0],[5,2,0,"Tr","-",0],[6,2,0,"Ag","",0],[0,3,0,"Ag","",0],[1,3,0,"Tr","-",0],[2,3,0,"Tr","-",0],[3,3,0,"Tr","-",0],[4,3,0,"Tr","-",0],[5,3,0,"Tr","-",0],[6,3,0,"Ag","",0],[0,4,0,"Ag","",0],[1,4,0,"Ag","",0],[2,4,0,"Ag","",0],[3,4,0,"Ag","",0],[4,4,0,"Ag","",0],[5,4,0,"Ag","",0],[6,4,0,"Ag","",0],[1,1,1,"Tr","-",0],[2,1,1,"Tr","-",0],[3,1,1,"Tr","-",0],[4,1,1,"Tr","-",0],[1,2,1,"Tr","-",0],[2,2,1,"La","",0],[3,2,1,"La","",0],[4,2,1,"La","",0],[5,2,1,"Tr","-",0],[6,2,1,"Tr","-",0],[1,3,1,"Tr","-",0],[2,3,1,"Tr","-",0],[3,3,1,"Tr","-",0],[4,3,1,"Tr","-",0],[1,1,2,"Tr","",0],[1,2,2,"Tr","",0],[3,2,2,"Tr","",0],[5,2,2,"St",">",0],[1,3,2,"Tr","",0],[3,1,3,"Ab","|",1],[3,2,3,"Tr","",0],[3,3,3,"Ab","|",1],[3,1,4,"Ab","|",0],[3,2,4,"Ab","|",0],[3,3,4,"Ab","|",0],[3,1,5,"Ab","|",0],[3,2,5,"Ab","|",0],[3,3,5,"Ab","|",0],[3,2,6,"La","",0]]},{"id":"cohete","nombre":"Cohete","resumen":"Un cohete blanco con punta roja, listo para despegar.","dificultad":"Fácil","ancho":5,"fondo":5,"niveles":[{"titulo":"La pista","nota":""},{"titulo":"Los motores y el astronauta","nota":"El cohete es de abedul y los motores de afuera, de ladrillo."},{"titulo":"Otra vez motores","nota":""},{"titulo":"El cuerpo","nota":""},{"titulo":"Las ventanas","nota":""},{"titulo":"Más cuerpo","nota":""},{"titulo":"La punta","nota":""},{"titulo":"La puntita","nota":""}],"cubos":[[0,0,0,"Pi","",0],[1,0,0,"Pi","",0],[2,0,0,"Pi","",0],[3,0,0,"Pi","",0],[4,0,0,"Pi","",0],[0,1,0,"Pi","",0],[1,1,0,"Pi","",0],[2,1,0,"Pi","",0],[3,1,0,"Pi","",0],[4,1,0,"Pi","",0],[0,2,0,"Pi","",0],[1,2,0,"Pi","",0],[2,2,0,"La","",0],[3,2,0,"Pi","",0],[4,2,0,"Pi","",0],[0,3,0,"Pi","",0],[1,3,0,"Pi","",0],[2,3,0,"Pi","",0],[3,3,0,"Pi","",0],[4,3,0,"Pi","",0],[0,4,0,"Pi","",0],[1,4,0,"Pi","",0],[2,4,0,"Pi","",0],[3,4,0,"Pi","",0],[4,4,0,"Pi","",0],[2,0,1,"La","",0],[2,1,1,"Ab","",0],[0,2,1,"La","",0],[1,2,1,"Ab","",0],[2,2,1,"Ab","",0],[3,2,1,"Ab","",0],[4,2,1,"La","",0],[2,3,1,"Ab","",0],[0,4,1,"St","v",0],[2,4,1,"La","",0],[2,0,2,"La","",0],[2,1,2,"Ab","",0],[0,2,2,"La","",0],[1,2,2,"Ab","",0],[2,2,2,"Ab","",0],[3,2,2,"Ab","",0],[4,2,2,"La","",0],[2,3,2,"Ab","",0],[2,4,2,"La","",0],[2,1,3,"Ab","",0],[1,2,3,"Ab","",0],[2,2,3,"Ab","",0],[3,2,3,"Ab","",0],[2,3,3,"Ab","",0],[2,1,4,"Ab","",0],[1,2,4,"Ve","",0],[2,2,4,"Ab","",0],[3,2,4,"Ve","",0],[2,3,4,"Ve","",0],[2,1,5,"Ab","",0],[1,2,5,"Ab","",0],[2,2,5,"Ab","",0],[3,2,5,"Ab","",0],[2,3,5,"Ab","",0],[2,1,6,"La","",0],[1,2,6,"La","",0],[2,2,6,"La","",0],[3,2,6,"La","",0],[2,3,6,"La","",0],[2,2,7,"La","",0]]},{"id":"faro","nombre":"Faro","resumen":"Un faro de rayas en una isla, con un monstruo marino.","dificultad":"Fácil","ancho":6,"fondo":6,"niveles":[{"titulo":"El mar y la isla","nota":""},{"titulo":"La puerta y los vecinos","nota":"El monstruo sale del agua."},{"titulo":"Raya clara","nota":""},{"titulo":"Raya oscura","nota":""},{"titulo":"Otra raya clara","nota":""},{"titulo":"Otra raya oscura","nota":""},{"titulo":"La luz","nota":""},{"titulo":"El techo","nota":""}],"cubos":[[0,0,0,"Ag","",0],[1,0,0,"Ag","",0],[2,0,0,"Ag","",0],[3,0,0,"Ag","",0],[4,0,0,"Ag","",0],[5,0,0,"Ag","",0],[0,1,0,"Ag","",0],[1,1,0,"Pi","",0],[2,1,0,"Pi","",0],[3,1,0,"Pi","",0],[4,1,0,"Pi","",0],[5,1,0,"Ag","",0],[0,2,0,"Ag","",0],[1,2,0,"Pi","",0],[2,2,0,"Pi","",0],[3,2,0,"Pi","",0],[4,2,0,"Pi","",0],[5,2,0,"Ag","",0],[0,3,0,"Ag","",0],[1,3,0,"Pi","",0],[2,3,0,"Pi","",0],[3,3,0,"Pi","",0],[4,3,0,"Pi","",0],[5,3,0,"Ag","",0],[0,4,0,"Ag","",0],[1,4,0,"Pi","",0],[2,4,0,"Pi","",0],[3,4,0,"Pi","",0],[4,4,0,"Pi","",0],[5,4,0,"Ag","",0],[0,5,0,"Ag","",0],[1,5,0,"Ag","",0],[2,5,0,"Ag","",0],[3,5,0,"Ag","",0],[4,5,0,"Ag","",0],[5,5,0,"Ag","",0],[2,2,1,"La","",0],[3,2,1,"La","",0],[2,3,1,"Pu","v",0],[3,3,1,"La","",0],[1,4,1,"St","v",0],[5,5,1,"Mo","v",0],[2,2,2,"Ab","",0],[3,2,2,"Ab","",0],[2,3,2,"Ab","",0],[3,3,2,"Ab","",0],[2,2,3,"La","",0],[3,2,3,"La","",0],[2,3,3,"La","",0],[3,3,3,"La","",0],[2,2,4,"Ab","",0],[3,2,4,"Ab","",0],[2,3,4,"Ab","",0],[3,3,4,"Ab","",0],[2,2,5,"La","",0],[3,2,5,"La","",0],[2,3,5,"La","",0],[3,3,5,"La","",0],[2,2,6,"Ab","",0],[3,2,6,"Ve","",0],[2,3,6,"Ve","",0],[3,3,6,"Ve","",0],[2,2,7,"La","",0],[3,2,7,"La","",0],[2,3,7,"La","",0],[3,3,7,"La","",0]]},{"id":"cabana-con-alberca","nombre":"Cabaña con alberca","resumen":"Cabaña de troncos con techo de ladrillo, árbol grande y alberca con trampolín.","dificultad":"Fácil","ancho":9,"fondo":9,"niveles":[{"titulo":"Pasto, piso y alberca","nota":"Empieza por la alberca y luego rodéala de piedra. El abedul acostado es el piso de la cabaña."},{"titulo":"Primera fila de paredes","nota":"Las esquinas van con el tronco parado y las paredes con el tronco acostado."},{"titulo":"Ventanas y trampolín","nota":"La punta del trampolín se sostiene de lado: ponla al final."},{"titulo":"Última fila de paredes","nota":"Aquí empieza la copa del árbol: pon el tronco y luego pégale las hojas de lado."},{"titulo":"Techo, parte de abajo","nota":"Primero las orillas, que se apoyan en las paredes, y al final el centro. Si se cae, rellena la casa por dentro con los troncos que sobran."},{"titulo":"Techo, parte de arriba","nota":""},{"titulo":"Chimenea y punta del árbol","nota":""}],"cubos":[[0,0,0,"Pa","",0],[1,0,0,"Pa","",0],[2,0,0,"Pa","",0],[3,0,0,"Pa","",0],[4,0,0,"Pa","",0],[5,0,0,"Pa","",0],[6,0,0,"Pa","",0],[7,0,0,"Pa","",0],[8,0,0,"Pa","",0],[0,1,0,"Pa","",0],[1,1,0,"Ab","-",0],[2,1,0,"Ab","-",0],[3,1,0,"Ab","-",0],[4,1,0,"Pa","",0],[5,1,0,"Pa","",0],[6,1,0,"Pa","",0],[7,1,0,"Pa","",0],[8,1,0,"Pa","",0],[0,2,0,"Pa","",0],[1,2,0,"Ab","-",0],[2,2,0,"Ab","-",0],[3,2,0,"Ab","-",0],[4,2,0,"Pa","",0],[5,2,0,"Pa","",0],[6,2,0,"Pa","",0],[7,2,0,"Pa","",0],[8,2,0,"Pa","",0],[0,3,0,"Pa","",0],[1,3,0,"Pa","",0],[2,3,0,"Pa","",0],[3,3,0,"Pa","",0],[4,3,0,"Pa","",0],[5,3,0,"Pa","",0],[6,3,0,"Pa","",0],[7,3,0,"Pa","",0],[8,3,0,"Pa","",0],[0,4,0,"Pa","",0],[1,4,0,"Pa","",0],[2,4,0,"Pi","",0],[3,4,0,"Pi","",0],[4,4,0,"Pi","",0],[5,4,0,"Pi","",0],[6,4,0,"Pi","",0],[7,4,0,"Pi","",0],[8,4,0,"Pi","",0],[0,5,0,"Pa","",0],[1,5,0,"Pa","",0],[2,5,0,"Pi","",0],[3,5,0,"Pi","",0],[4,5,0,"Ag","",0],[5,5,0,"Ag","",0],[6,5,0,"Ag","",0],[7,5,0,"Ag","",0],[8,5,0,"Pi","",0],[0,6,0,"Pa","",0],[1,6,0,"Pa","",0],[2,6,0,"Pi","",0],[3,6,0,"Pi","",0],[4,6,0,"Ag","",0],[5,6,0,"Ag","",0],[6,6,0,"Ag","",0],[7,6,0,"Ag","",0],[8,6,0,"Pi","",0],[0,7,0,"Pa","",0],[1,7,0,"Pa","",0],[2,7,0,"Pi","",0],[3,7,0,"Pi","",0],[4,7,0,"Ag","",0],[5,7,0,"Ag","",0],[6,7,0,"Ag","",0],[7,7,0,"Ag","",0],[8,7,0,"Pi","",0],[0,8,0,"Pa","",0],[1,8,0,"Pa","",0],[2,8,0,"Pi","",0],[3,8,0,"Pi","",0],[4,8,0,"Pi","",0],[5,8,0,"Pi","",0],[6,8,0,"Pi","",0],[7,8,0,"Pi","",0],[8,8,0,"Pi","",0],[0,0,1,"Tr","",0],[1,0,1,"Tr","-",0],[2,0,1,"Tr","-",0],[3,0,1,"Tr","-",0],[4,0,1,"Tr","",0],[0,1,1,"Tr","|",0],[1,1,1,"Co","v",0],[4,1,1,"Tr","|",0],[7,1,1,"Tr","",0],[0,2,1,"Tr","|",0],[4,2,1,"Tr","|",0],[0,3,1,"Tr","",0],[1,3,1,"Tr","-",0],[2,3,1,"Pu","v",0],[3,3,1,"Tr","-",0],[4,3,1,"Tr","",0],[0,4,1,"Ca","v",0],[5,4,1,"Fe","v",0],[7,4,1,"Ab","",0],[1,5,1,"Aj","v",0],[0,6,1,"Ca","v",0],[0,8,1,"Ca","v",0],[0,0,2,"Tr","",0],[1,0,2,"Tr","-",0],[2,0,2,"Tr","-",0],[3,0,2,"Tr","-",0],[4,0,2,"Tr","",0],[0,1,2,"Tr","|",0],[4,1,2,"Tr","|",0],[7,1,2,"Tr","",0],[0,2,2,"Tr","|",0],[4,2,2,"Ve","",0],[0,3,2,"Tr","",0],[1,3,2,"Ve","",0],[2,3,2,"Tr","-",0],[3,3,2,"Ve","",0],[4,3,2,"Tr","",0],[7,4,2,"Ab","|",0],[7,5,2,"Ab","|",1],[0,0,3,"Tr","",0],[1,0,3,"Tr","-",0],[2,0,3,"Tr","-",0],[3,0,3,"Tr","-",0],[4,0,3,"Tr","",0],[7,0,3,"Ho","",1],[0,1,3,"Tr","|",0],[4,1,3,"Tr","|",0],[6,1,3,"Ho","",1],[7,1,3,"Tr","",0],[8,1,3,"Ho","",1],[0,2,3,"Tr","|",0],[4,2,3,"Tr","|",0],[7,2,3,"Ho","",1],[0,3,3,"Tr","",0],[1,3,3,"Tr","-",0],[2,3,3,"Tr","-",0],[3,3,3,"Tr","-",0],[4,3,3,"Tr","",0],[7,4,3,"St","v",0],[0,0,4,"La","",0],[1,0,4,"La","",0],[2,0,4,"La","",0],[3,0,4,"La","",0],[4,0,4,"La","",0],[6,0,4,"Ho","",1],[7,0,4,"Ho","",0],[8,0,4,"Ho","",1],[0,1,4,"Tr","-",0],[1,1,4,"Tr","-",1],[2,1,4,"Tr","-",1],[3,1,4,"Tr","-",1],[4,1,4,"Tr","-",0],[6,1,4,"Ho","",0],[7,1,4,"Tr","",0],[8,1,4,"Ho","",0],[0,2,4,"Tr","-",0],[1,2,4,"Tr","-",1],[2,2,4,"Tr","-",1],[3,2,4,"Tr","-",1],[4,2,4,"Tr","-",0],[6,2,4,"Ho","",1],[7,2,4,"Ho","",0],[8,2,4,"Ho","",1],[0,3,4,"La","",0],[1,3,4,"La","",0],[2,3,4,"La","",0],[3,3,4,"La","",0],[4,3,4,"La","",0],[7,0,5,"Ho","",0],[0,1,5,"La","",0],[1,1,5,"La","",0],[2,1,5,"La","",0],[3,1,5,"La","",0],[4,1,5,"La","",0],[6,1,5,"Ho","",0],[7,1,5,"Ho","",0],[8,1,5,"Ho","",0],[0,2,5,"La","",0],[1,2,5,"La","",0],[2,2,5,"La","",0],[3,2,5,"La","",0],[4,2,5,"La","",0],[7,2,5,"Ho","",0],[1,1,6,"Pi","",0],[7,1,6,"Ho","",0]]},{"id":"castillo-con-foso","nombre":"Castillo con foso","resumen":"Murallas de piedra y ladrillo, cuatro torres de abedul, foso de agua y una torre central.","dificultad":"Intermedio","ancho":9,"fondo":9,"niveles":[{"titulo":"Pasto y foso","nota":"El agua rodea el castillo por tres lados. El tronco acostado es el puente."},{"titulo":"Muralla de piedra","nota":"Las esquinas son torres de abedul parado. Los cofres se miran uno al otro."},{"titulo":"Muralla de ladrillo","nota":""},{"titulo":"Almenas y ventanas","nota":"Las almenas son los cubitos salteados de arriba de la muralla."},{"titulo":"Torres más altas","nota":""},{"titulo":"Monstruos guardianes y techo","nota":"El tronco del centro del techo va al final. Si se cae, rellena la torre por dentro con los troncos que sobran."},{"titulo":"El rey en lo alto","nota":""}],"cubos":[[0,0,0,"Ag","",0],[1,0,0,"Pa","",0],[2,0,0,"Pa","",0],[3,0,0,"Pa","",0],[4,0,0,"Pa","",0],[5,0,0,"Pa","",0],[6,0,0,"Pa","",0],[7,0,0,"Pa","",0],[8,0,0,"Ag","",0],[0,1,0,"Ag","",0],[1,1,0,"Pa","",0],[2,1,0,"Pa","",0],[3,1,0,"Pa","",0],[4,1,0,"Pa","",0],[5,1,0,"Pa","",0],[6,1,0,"Pa","",0],[7,1,0,"Pa","",0],[8,1,0,"Ag","",0],[0,2,0,"Ag","",0],[1,2,0,"Pa","",0],[2,2,0,"Pa","",0],[3,2,0,"Pa","",0],[4,2,0,"Pa","",0],[5,2,0,"Pa","",0],[6,2,0,"Pa","",0],[7,2,0,"Pa","",0],[8,2,0,"Ag","",0],[0,3,0,"Ag","",0],[1,3,0,"Pa","",0],[2,3,0,"Pa","",0],[3,3,0,"Pa","",0],[4,3,0,"Pa","",0],[5,3,0,"Pa","",0],[6,3,0,"Pa","",0],[7,3,0,"Pa","",0],[8,3,0,"Ag","",0],[0,4,0,"Ag","",0],[1,4,0,"Pa","",0],[2,4,0,"Pa","",0],[3,4,0,"Pa","",0],[4,4,0,"Pa","",0],[5,4,0,"Pa","",0],[6,4,0,"Pa","",0],[7,4,0,"Pa","",0],[8,4,0,"Ag","",0],[0,5,0,"Ag","",0],[1,5,0,"Pa","",0],[2,5,0,"Pa","",0],[3,5,0,"Pa","",0],[4,5,0,"Pa","",0],[5,5,0,"Pa","",0],[6,5,0,"Pa","",0],[7,5,0,"Pa","",0],[8,5,0,"Ag","",0],[0,6,0,"Ag","",0],[1,6,0,"Pa","",0],[2,6,0,"Pa","",0],[3,6,0,"Pa","",0],[4,6,0,"Pa","",0],[5,6,0,"Pa","",0],[6,6,0,"Pa","",0],[7,6,0,"Pa","",0],[8,6,0,"Ag","",0],[0,7,0,"Ag","",0],[1,7,0,"Ag","",0],[2,7,0,"Ag","",0],[3,7,0,"Ag","",0],[4,7,0,"Tr","|",0],[5,7,0,"Ag","",0],[6,7,0,"Ag","",0],[7,7,0,"Ag","",0],[8,7,0,"Ag","",0],[0,8,0,"Pa","",0],[1,8,0,"Pa","",0],[2,8,0,"Pa","",0],[3,8,0,"Pa","",0],[4,8,0,"Tr","|",0],[5,8,0,"Pa","",0],[6,8,0,"Pa","",0],[7,8,0,"Pa","",0],[8,8,0,"Pa","",0],[1,0,1,"Ab","",0],[2,0,1,"Pi","",0],[3,0,1,"Pi","",0],[4,0,1,"Pi","",0],[5,0,1,"Pi","",0],[6,0,1,"Pi","",0],[7,0,1,"Ab","",0],[1,1,1,"Pi","",0],[3,1,1,"Tr","",0],[4,1,1,"Tr","-",0],[5,1,1,"Tr","",0],[7,1,1,"Pi","",0],[1,2,1,"Pi","",0],[3,2,1,"Tr","|",0],[5,2,1,"Tr","|",0],[7,2,1,"Pi","",0],[1,3,1,"Pi","",0],[3,3,1,"Tr","",0],[4,3,1,"Pu","v",0],[5,3,1,"Tr","",0],[7,3,1,"Pi","",0],[1,4,1,"Pi","",0],[7,4,1,"Pi","",0],[1,5,1,"Pi","",0],[2,5,1,"Co",">",0],[6,5,1,"Co","<",0],[7,5,1,"Pi","",0],[1,6,1,"Ab","",0],[2,6,1,"Pi","",0],[3,6,1,"Pi","",0],[4,6,1,"Pu","v",0],[5,6,1,"Pi","",0],[6,6,1,"Pi","",0],[7,6,1,"Ab","",0],[1,8,1,"Ca","v",0],[3,8,1,"St","v",0],[5,8,1,"Fe","v",0],[7,8,1,"Ca","v",0],[1,0,2,"Ab","",0],[2,0,2,"La","",0],[3,0,2,"La","",0],[4,0,2,"La","",0],[5,0,2,"La","",0],[6,0,2,"La","",0],[7,0,2,"Ab","",0],[1,1,2,"La","",0],[3,1,2,"Tr","",0],[4,1,2,"Tr","-",0],[5,1,2,"Tr","",0],[7,1,2,"La","",0],[1,2,2,"La","",0],[3,2,2,"Tr","|",0],[5,2,2,"Tr","|",0],[7,2,2,"La","",0],[1,3,2,"La","",0],[3,3,2,"Tr","",0],[4,3,2,"Tr","-",0],[5,3,2,"Tr","",0],[7,3,2,"La","",0],[1,4,2,"La","",0],[7,4,2,"La","",0],[1,5,2,"La","",0],[7,5,2,"La","",0],[1,6,2,"Ab","",0],[2,6,2,"La","",0],[3,6,2,"La","",0],[4,6,2,"La","",0],[5,6,2,"La","",0],[6,6,2,"La","",0],[7,6,2,"Ab","",0],[1,0,3,"Ab","",0],[3,0,3,"Pi","",0],[5,0,3,"Pi","",0],[7,0,3,"Ab","",0],[3,1,3,"Tr","",0],[4,1,3,"Tr","-",0],[5,1,3,"Tr","",0],[1,2,3,"La","",0],[3,2,3,"Ve","",0],[5,2,3,"Ve","",0],[7,2,3,"La","",0],[3,3,3,"Tr","",0],[4,3,3,"Ve","",0],[5,3,3,"Tr","",0],[1,4,3,"La","",0],[7,4,3,"La","",0],[1,6,3,"Ab","",0],[3,6,3,"Pi","",0],[5,6,3,"Pi","",0],[7,6,3,"Ab","",0],[1,0,4,"Ab","",0],[7,0,4,"Ab","",0],[3,1,4,"Tr","",0],[4,1,4,"Tr","-",0],[5,1,4,"Tr","",0],[3,2,4,"Tr","|",0],[5,2,4,"Tr","|",0],[3,3,4,"Tr","",0],[4,3,4,"Tr","-",0],[5,3,4,"Tr","",0],[1,6,4,"Ab","",0],[7,6,4,"Ab","",0],[1,0,5,"Mo","<",0],[7,0,5,"Mo",">",0],[3,1,5,"Tr","-",0],[4,1,5,"Tr","-",0],[5,1,5,"Tr","-",0],[3,2,5,"Tr","-",0],[4,2,5,"Tr","-",1],[5,2,5,"Tr","-",0],[3,3,5,"Tr","-",0],[4,3,5,"Tr","-",0],[5,3,5,"Tr","-",0],[1,6,5,"Mo","v",0],[7,6,5,"Mo","v",0],[3,1,6,"Ab","",0],[5,1,6,"Ab","",0],[3,3,6,"Ab","",0],[4,3,6,"St","v",0],[5,3,6,"Ab","",0]]},{"id":"aldea-con-pozo","nombre":"Aldea con pozo","resumen":"Dos casitas distintas, camino de troncos, pozo, arroyo, un árbol y sus vecinos.","dificultad":"Intermedio","ancho":9,"fondo":9,"niveles":[{"titulo":"Pasto, camino y arroyo","nota":"El camino son troncos parados: se ven los anillos. El agua es el fondo del pozo."},{"titulo":"Paredes, pozo y vecinos","nota":"La casa de la izquierda es de tronco y la de la derecha, de abedul."},{"titulo":"Más paredes","nota":""},{"titulo":"Techos y copa del árbol","nota":"En cada techo, primero las orillas y al final el centro. Si se cae, rellena la casa por dentro con los troncos que sobran."},{"titulo":"Puntas de los techos","nota":""},{"titulo":"Chimenea y más hojas","nota":""},{"titulo":"La punta del árbol","nota":""}],"cubos":[[0,0,0,"Pa","",0],[1,0,0,"Pa","",0],[2,0,0,"Pa","",0],[3,0,0,"Pa","",0],[4,0,0,"Pa","",0],[5,0,0,"Pa","",0],[6,0,0,"Pa","",0],[7,0,0,"Pa","",0],[8,0,0,"Pa","",0],[0,1,0,"Pa","",0],[1,1,0,"Pa","",0],[2,1,0,"Pa","",0],[3,1,0,"Pa","",0],[4,1,0,"Pa","",0],[5,1,0,"Pa","",0],[6,1,0,"Pa","",0],[7,1,0,"Pa","",0],[8,1,0,"Pa","",0],[0,2,0,"Pa","",0],[1,2,0,"Pa","",0],[2,2,0,"Pa","",0],[3,2,0,"Pa","",0],[4,2,0,"Pa","",0],[5,2,0,"Pa","",0],[6,2,0,"Pa","",0],[7,2,0,"Pa","",0],[8,2,0,"Pa","",0],[0,3,0,"Pa","",0],[1,3,0,"Pa","",0],[2,3,0,"Pa","",0],[3,3,0,"Pa","",0],[4,3,0,"Pa","",0],[5,3,0,"Pa","",0],[6,3,0,"Tr","",0],[7,3,0,"Pa","",0],[8,3,0,"Ag","",0],[0,4,0,"Pa","",0],[1,4,0,"Tr","",0],[2,4,0,"Tr","",0],[3,4,0,"Tr","",0],[4,4,0,"Tr","",0],[5,4,0,"Tr","",0],[6,4,0,"Tr","",0],[7,4,0,"Pa","",0],[8,4,0,"Ag","",0],[0,5,0,"Pa","",0],[1,5,0,"Pa","",0],[2,5,0,"Pa","",0],[3,5,0,"Pa","",0],[4,5,0,"Tr","",0],[5,5,0,"Pa","",0],[6,5,0,"Pa","",0],[7,5,0,"Pa","",0],[8,5,0,"Ag","",0],[0,6,0,"Pa","",0],[1,6,0,"Pa","",0],[2,6,0,"Pa","",0],[3,6,0,"Pa","",0],[4,6,0,"Tr","",0],[5,6,0,"Pa","",0],[6,6,0,"Ag","",0],[7,6,0,"Pa","",0],[8,6,0,"Ag","",0],[0,7,0,"Pa","",0],[1,7,0,"Pa","",0],[2,7,0,"Pa","",0],[3,7,0,"Pa","",0],[4,7,0,"Tr","",0],[5,7,0,"Pa","",0],[6,7,0,"Pa","",0],[7,7,0,"Pa","",0],[8,7,0,"Ag","",0],[0,8,0,"Pa","",0],[1,8,0,"Pa","",0],[2,8,0,"Pa","",0],[3,8,0,"Pa","",0],[4,8,0,"Tr","",0],[5,8,0,"Pa","",0],[6,8,0,"Pa","",0],[7,8,0,"Pa","",0],[8,8,0,"Ag","",0],[0,0,1,"Tr","",0],[1,0,1,"Tr","-",0],[2,0,1,"Tr","-",0],[3,0,1,"Tr","",0],[5,0,1,"Ab","",0],[6,0,1,"Ab","-",0],[7,0,1,"Ab","-",0],[8,0,1,"Ab","",0],[0,1,1,"Tr","|",0],[2,1,1,"Co","v",0],[3,1,1,"Tr","|",0],[5,1,1,"Ab","|",0],[7,1,1,"Co","<",0],[8,1,1,"Ab","|",0],[0,2,1,"Tr","|",0],[3,2,1,"Tr","|",0],[4,2,1,"Ca","v",0],[5,2,1,"Ab","",0],[6,2,1,"Pu","v",0],[7,2,1,"Ve","",0],[8,2,1,"Ab","",0],[0,3,1,"Tr","",0],[1,3,1,"Pu","v",0],[2,3,1,"Ve","",0],[3,3,1,"Tr","",0],[0,4,1,"Ca","v",0],[5,5,1,"Pi","",0],[6,5,1,"Pi","",0],[7,5,1,"Pi","",0],[1,6,1,"Tr","",0],[5,6,1,"Pi","",0],[6,6,1,"Ag","",0],[7,6,1,"Pi","",0],[5,7,1,"Pi","",0],[6,7,1,"Pi","",0],[7,7,1,"Pi","",0],[0,8,1,"Aj","v",0],[2,8,1,"Aj","v",0],[3,8,1,"St","v",0],[5,8,1,"Fe","v",0],[7,8,1,"Fe","v",0],[0,0,2,"Tr","",0],[1,0,2,"Tr","-",0],[2,0,2,"Tr","-",0],[3,0,2,"Tr","",0],[5,0,2,"Ab","",0],[6,0,2,"Ab","-",0],[7,0,2,"Ab","-",0],[8,0,2,"Ab","",0],[0,1,2,"Tr","|",0],[3,1,2,"Tr","|",0],[5,1,2,"Ab","|",0],[8,1,2,"Ab","|",0],[0,2,2,"Tr","|",0],[3,2,2,"Tr","|",0],[5,2,2,"Ab","",0],[6,2,2,"Ab","-",0],[7,2,2,"Ab","-",0],[8,2,2,"Ab","",0],[0,3,2,"Tr","",0],[1,3,2,"Tr","-",0],[2,3,2,"Tr","-",0],[3,3,2,"Tr","",0],[1,6,2,"Tr","",0],[5,6,2,"Tr","",0],[7,6,2,"Tr","",0],[0,0,3,"Pi","",0],[1,0,3,"Pi","",0],[2,0,3,"Pi","",0],[3,0,3,"Pi","",0],[5,0,3,"La","",0],[6,0,3,"La","",0],[7,0,3,"La","",0],[8,0,3,"La","",0],[0,1,3,"Tr","-",0],[1,1,3,"Tr","-",1],[2,1,3,"Tr","-",1],[3,1,3,"Tr","-",0],[5,1,3,"Ab","-",0],[6,1,3,"Ab","-",1],[7,1,3,"Ab","-",1],[8,1,3,"Ab","-",0],[0,2,3,"Tr","-",0],[1,2,3,"Tr","-",1],[2,2,3,"Tr","-",1],[3,2,3,"Tr","-",0],[5,2,3,"La","",0],[6,2,3,"La","",0],[7,2,3,"La","",0],[8,2,3,"La","",0],[0,3,3,"Pi","",0],[1,3,3,"Pi","",0],[2,3,3,"Pi","",0],[3,3,3,"Pi","",0],[1,5,3,"Ho","",1],[0,6,3,"Ho","",1],[1,6,3,"Tr","",0],[2,6,3,"Ho","",1],[5,6,3,"Tr","-",0],[6,6,3,"Tr","-",1],[7,6,3,"Tr","-",0],[1,7,3,"Ho","",1],[0,1,4,"Pi","",0],[1,1,4,"Pi","",0],[2,1,4,"Pi","",0],[3,1,4,"Pi","",0],[5,1,4,"La","",0],[6,1,4,"La","",0],[7,1,4,"La","",0],[8,1,4,"La","",0],[0,2,4,"Pi","",0],[1,2,4,"Pi","",0],[2,2,4,"Pi","",0],[3,2,4,"Pi","",0],[0,5,4,"Ho","",1],[1,5,4,"Ho","",0],[2,5,4,"Ho","",1],[0,6,4,"Ho","",0],[1,6,4,"Tr","",0],[2,6,4,"Ho","",0],[6,6,4,"La","",0],[0,7,4,"Ho","",1],[1,7,4,"Ho","",0],[2,7,4,"Ho","",1],[2,1,5,"La","",0],[1,5,5,"Ho","",0],[0,6,5,"Ho","",0],[1,6,5,"Ho","",0],[2,6,5,"Ho","",0],[1,7,5,"Ho","",0],[1,6,6,"Ho","",0]]}]}</script>
 <script>
 {
 "use strict";
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const inicial = t => `<span class="r">${esc(t[0])}</span>${esc(t.slice(1))}`;
-const {titulo: TITULO, casa: CASA, piezas: P, planes: L} = JSON.parse($('datos').textContent);
+const {titulo: TITULO, casa: CASA, api: API, piezas: P, planes: L} = JSON.parse($('datos').textContent);
 
 /* ---- Texturas: cada cara se dibuja en un cuadro de 24 × 24 ---- */
 const r = (x, y, w, h, c, rx = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"${rx ? ` rx="${rx}"` : ''}/>`;
@@ -197,86 +249,324 @@ function plano(pl, z, foco, hechos) {
   return s + '</g></svg>';
 }
 
-/* ---- Lo que se recuerda en este aparato: en qué paso vas y qué cubitos marcaste ---- */
-const lee = id => { try { return JSON.parse(localStorage.getItem('lucraft.cubitos.' + id)) || {}; } catch { return {}; } };
-const guarda = () => { try { localStorage.setItem('lucraft.cubitos.' + L[est.i].id, JSON.stringify({paso: est.paso, hechos: est.hechos, listo: est.listo})); } catch {} };
-const terminado = (g, p) => !!g.listo || g.paso > p.niveles.length;
-const estrellas = () => $('lista').querySelectorAll('.ya').forEach((x, i) => { x.hidden = !terminado(lee(L[i].id), L[i]); });
+/* ---- Lo que se recuerda de cada plano: paso, cubitos marcados (hechos), si ya se terminó (listo), si sigue armado en la
+   mesa (mesa), qué piezas se cambiaron para que alcanzara (cambios) y a qué hora fue (t).
+   Sin jugador, vive solo en este aparato: «lucraft.cubitos.<plano>». Con jugador, vive en «lucraft.cubitos.de.<jugador>»
+   y además en línea (functions/api/cubitos.js); de cada plano gana lo más reciente. ---- */
+const leeCaja = k => { try { return JSON.parse(localStorage.getItem('lucraft.cubitos.' + k)); } catch { return null; } };
+const ponCaja = (k, v) => { try { v === null ? localStorage.removeItem('lucraft.cubitos.' + k) : localStorage.setItem('lucraft.cubitos.' + k, JSON.stringify(v)); } catch {} };
+let jugador = API ? leeCaja('jugador') : null, caja = {}, porSubir = new Set(), desfase = 0, hayRed = true, subiendo = false, espera = 0;
+const deEsteAparato = () => Object.fromEntries(L.map(p => [p.id, leeCaja(p.id)]).filter(q => q[1]));
+function abreCaja() {
+  const g = jugador && leeCaja('de.' + jugador.id) || {};
+  caja = jugador ? g.planes || {} : deEsteAparato();
+  porSubir = new Set(g.porSubir || []);
+}
+const cierraCaja = () => ponCaja('de.' + jugador.id, {planes: caja, porSubir: [...porSubir]});
+const lee = id => caja[id] || {}, ahora = () => Date.now() + desfase;
+function guardaPlan(id, datos) {
+  caja[id] = {...lee(id), ...datos, t: ahora()};
+  if (!jugador) { ponCaja(id, caja[id]); return; }
+  porSubir.add(id); cierraCaja(); clearTimeout(espera); espera = setTimeout(sincroniza, 1200);
+}
+const guarda = () => guardaPlan(est.pl.id, {paso: est.paso, hechos: est.hechos, listo: est.listo});
+const pendientes = () => Object.fromEntries([...porSubir].map(id => [id, lee(id)]));
+async function pregunta(cuerpo) {
+  const corta = new AbortController(), tope = setTimeout(() => corta.abort(), 12000);
+  try {
+    const r = await fetch(API, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(cuerpo), signal: corta.signal}), d = await r.json();
+    if (!r.ok) throw Object.assign(new Error(d.error), {lleno: r.status === 409});
+    desfase = d.ahora - Date.now();  // por si el reloj del aparato anda mal
+    return d;
+  } finally { clearTimeout(tope); }
+}
+/* Lo que hay en línea manda, menos en lo que aquí falta por subir. Regresa qué planos se ven distintos. */
+const huella = g => JSON.stringify([+g.paso || 0, g.hechos || {}, g.cambios || [], !!g.mesa, !!g.listo]);
+function junta(planes) {
+  return Object.entries(planes).filter(([id, g]) => {
+    const aqui = lee(id);
+    caja[id] = porSubir.has(id) ? {...aqui, listo: !!(aqui.listo || g.listo)} : g;
+    return huella(aqui) !== huella(caja[id]);
+  }).map(q => q[0]);
+}
+async function sincroniza() {
+  clearTimeout(espera);
+  if (!jugador || subiendo) return;
+  const quien = jugador, van = pendientes();
+  subiendo = true;
+  try {
+    const d = await pregunta({jugador: quien.nombre, crear: true, planes: van});
+    if (jugador !== quien) return;
+    for (const id in van) if (lee(id).t === van[id].t) porSubir.delete(id);
+    for (const id in caja) if (!d.planes[id] && !van[id]) porSubir.add(id);  // si en línea se perdió algo, este aparato lo repone
+    const cambio = junta(d.planes); hayRed = true; cierraCaja(); saluda();
+    if (cambio.length) {
+      if (!$('elegir').hidden) estrellas();
+      else if (!$('sobras').hidden) pintaSobras(true);
+      else if (est.pl && cambio.includes(est.pl.id) && !$('armar').hidden) ruta();
+    }
+  } catch { hayRed = false; saluda(); } finally {
+    subiendo = false;
+    if (porSubir.size) espera = setTimeout(sincroniza, hayRed ? 1200 : 20000);
+  }
+}
+const acabado = p => !!lee(p.id).listo || lee(p.id).paso > p.niveles.length;  // llegó al último paso
+const terminado = p => acabado(p) || !!lee(p.id).mesa;  // o dijo que lo tiene armado en la mesa
+const estrellas = () => { $('lista').querySelectorAll('.ya').forEach((x, i) => { x.hidden = !terminado(L[i]); }); saluda(); };
+function saluda() {
+  const n = L.filter(terminado).length;
+  $('quien').hidden = !API;
+  $('quien').innerHTML = `🙂 <b>${jugador ? esc(jugador.nombre) : '¿Quién juega?'}</b>${jugador ? ` ⭐ ${n} de ${L.length}` : ''}`;
+  $('quien').setAttribute('aria-label', jugador ? `Juega ${jugador.nombre}: ${n} de ${L.length} construcciones armadas. Cambiar de jugador` : '¿Quién juega?');
+  $('saludo').textContent = jugador && !hayRed ? 'Sin internet: se guarda aquí y se sube al rato.' : '';
+}
+
+/* ---- Con lo que sobra ---- */
+const cuenta = q => Object.entries(q.reduce((a, c) => (a[c[3]] = (a[c[3]] || 0) + 1, a), {})).sort((a, b) => b[1] - a[1]);
+const uso = p => Object.fromEntries(cuenta(p.cubos));
+const suma = q => Object.values(q).reduce((a, b) => a + b, 0);
+/* Un cambio es [nivel, pieza que falta, pieza que la suple] y vale para todas las de ese nivel, para que el color quede parejo. */
+function giroNuevo([x, y, z, de, g], a, hay) {
+  if (P[a].tipo === 'cara') return FLECHA[g] ? g : 'v';
+  if (P[a].tipo !== 'tronco') return '';
+  if (P[de].tipo === 'tronco') return g;
+  if (de !== 'Ve') return '-';
+  const libre = (dx, dy) => !hay.has(`${x + dx},${y + dy},${z}`);  // ventana redonda: los anillos miran hacia afuera
+  return libre(0, 1) || libre(0, -1) ? '|' : '-';
+}
+function conCambios(p, cambios) {
+  cambios = (cambios || []).filter(m => P[m[2]] && p.cubos.some(c => c[2] === m[0] && c[3] === m[1]));
+  if (!cambios.length) return p;
+  const hay = new Set(p.cubos.map(c => c.slice(0, 3).join()));
+  return {...p, cambios, cubos: p.cubos.map(c => {
+    const m = cambios.find(m => m[0] === c[2] && m[1] === c[3]);
+    return m ? [c[0], c[1], c[2], m[2], giroNuevo(c, m[2], hay), c[5]] : c;
+  })};
+}
+const version = p => conCambios(p, lee(p.id).cambios);
+const enMesa = salvo => L.filter(p => p.id !== salvo && lee(p.id).mesa);
+function quedan(salvo) {
+  const q = Object.fromEntries(Object.entries(P).map(([k, p]) => [k, p.hay]));
+  for (const p of enMesa(salvo)) for (const [k, c] of cuenta(version(p).cubos)) q[k] -= c;
+  return q;
+}
+const faltantes = (p, hay) => cuenta(p.cubos).filter(([k, c]) => c > hay[k]).map(([k, c]) => [k, c - Math.max(0, hay[k])]);
+/* Busca qué niveles cambiar de material para que el plano alcance. Regresa [] si ya alcanza y null si no hay modo. */
+function adaptar(p, hay) {
+  const pide = uso(p), queda = Object.fromEntries(Object.keys(P).map(k => [k, hay[k] - (pide[k] || 0)])), cambios = [];
+  let movidos = 0;
+  for (const k of Object.keys(P).filter(k => queda[k] < 0)) {
+    let falta = -queda[k], mejor = null;
+    const porNivel = {}, otras = P[k].cambia || [];
+    for (const c of p.cubos) if (c[3] === k) porNivel[c[2]] = (porNivel[c[2]] || 0) + 1;
+    const niv = Object.entries(porNivel).map(([z, c]) => [+z, c]).slice(0, 12);
+    for (let m = 1; m < 1 << niv.length; m++) {
+      let tot = 0, cuantos = 0;
+      niv.forEach(([, c], i) => { if (m >> i & 1) { tot += c; cuantos++; } });
+      if (tot < falta) continue;
+      otras.forEach((a, i) => {
+        const costo = (tot - falta) * 2 + cuantos * 3 + i * 4 + (pide[a] ? 6 : 0);  // pocos cambios, y con un color que no esté ya en el plano
+        if (queda[a] >= tot && (!mejor || costo < mejor.costo)) mejor = {costo, m, a, tot};
+      });
+    }
+    const pon = (z, a, c) => { cambios.push([z, k, a]); queda[a] -= c; queda[k] += c; falta -= c; movidos += c; };
+    if (mejor) niv.forEach(([z, c], i) => { if (mejor.m >> i & 1) pon(z, mejor.a, c); });
+    else for (const [z, c] of niv.sort((a, b) => b[1] - a[1])) { const a = falta > 0 && otras.find(a => queda[a] >= c); if (a) pon(z, a, c); }
+    if (falta > 0) return null;
+  }
+  const clases = new Set(cambios.map(m => m[1] + m[2])).size;  // con más de tres ya sería otra construcción
+  return clases > 3 || movidos > p.cubos.length * .6 ? null : cambios;
+}
+/* Tercias que se pueden armar al mismo tiempo sin cambiar nada; las que más cubitos usan, y que no se repitan mucho entre sí. */
+function tercias(planes, hay) {
+  const U = planes.map(uso), cabe = q => { const s = {}; for (const i of q) for (const k in U[i]) if ((s[k] = (s[k] || 0) + U[i][k]) > hay[k]) return false; return true; };
+  const todas = [], sale = [], n = planes.length;
+  for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) if (cabe([a, b])) for (let c = b + 1; c < n; c++) if (cabe([a, b, c])) todas.push([a, b, c]);
+  todas.sort((x, y) => suma(y.map(i => planes[i].cubos.length)) - suma(x.map(i => planes[i].cubos.length)));
+  for (const q of todas) if (sale.length < 3 && sale.every(o => o.filter(i => q.includes(i)).length < 2)) sale.push(q);
+  return sale.map(q => q.map(i => planes[i]));
+}
 
 /* ---- Pantallas ---- */
-const cuenta = q => Object.entries(q.reduce((a, c) => (a[c[3]] = (a[c[3]] || 0) + 1, a), {})).sort((a, b) => b[1] - a[1]);
 const nombre = (k, c) => c === 1 ? P[k].nombre : P[k].varios || P[k].nombre;
-const est = {i: -1, paso: 0, k: 0, foco: '', hechos: {}, listo: false};
+const minus = (k, c) => k === 'St' ? nombre(k, c) : nombre(k, c).toLowerCase();
+const lista = q => q.length < 2 ? q.join('') : q.slice(0, -1).join(', ') + ' y ' + q[q.length - 1];
+const est = {i: -1, pl: null, paso: 0, k: 0, foco: '', hechos: {}, listo: false, desde: '#elegir'};
+/* «Cambia 7 ladrillos y 3 ventanas por tronco» */
+function dichoCambios(p, cambios) {
+  const q = {};
+  for (const [z, k, a] of cambios) (q[a] = q[a] || {})[k] = (q[a][k] || 0) + p.cubos.filter(c => c[2] === z && c[3] === k).length;
+  const partes = Object.entries(q).map(([a, g]) => `${lista(Object.entries(g).map(([k, c]) => `${c} ${minus(k, c)}`))} por ${minus(a, 1)}`);
+  return 'Cambia ' + (Object.values(q).some(g => Object.keys(g).length > 1) ? partes.join(', y ') : lista(partes));
+}
+/* La nota de un nivel, sin las frases que hablan de una pieza que se cambió */
+function notaDe(pl, z) {
+  const cs = (pl.cambios || []).filter(m => m[0] === z), nota = pl.niveles[z].nota || '';
+  const frases = (nota.match(/[^.]+\.?/g) || []).filter(f => !cs.some(([, k]) => f.toLowerCase().includes(P[k].nombre.toLowerCase().slice(0, 4))));
+  return {cambio: cs.length ? `Aquí cambia: pon ${lista(cs.map(([, k, a]) => `${minus(a, 1)} en lugar de ${minus(k, pl.cubos.filter(c => c[2] === z && c[3] === a).length)}`))}.` : '', nota: frases.join('').trim()};
+}
 const marcas = z => new Set(est.hechos[z] || []);
 const GIRAR = '<button class="b claro" id="girar">Girar</button>', NUEVO = '<button class="b claro" id="nuevo">Empezar de nuevo</button>';
 
 document.title = TITULO;
 $('titulo').innerHTML = inicial(TITULO);
 $('casa').hidden = !CASA; if (CASA) $('casa').href = CASA;
+$('irSobras').hidden = L.length < 2;
 $('lista').innerHTML = L.map((p, i) => `<a class="c${i % 4}" href="#${p.id}">${dibujo(p, 99, 0, false, false)}<span class="ya" hidden>⭐ ¡Armado!</span><h2>${inicial(p.nombre)}</h2><p class="res">${esc(p.resumen)}</p><p class="cuantos"><b>${p.cubos.length} cubitos</b> <b>${esc(p.dificultad)}</b></p><span class="b ok">Armar</span></a>`).join('');
 
 function pinta() {
-  const pl = L[est.i], N = pl.niveles.length, z = est.paso - 1;
+  const pl = est.pl, N = pl.niveles.length, z = est.paso - 1;
   $('pasos').innerHTML = Array.from({length: N + 2}, (_, j) => `<button data-p="${j}"${j === est.paso ? ' aria-current="step"' : j < est.paso ? ' class="ya"' : ''} aria-label="${j ? j > N ? 'Terminado' : `Nivel ${j}` : 'Junta las piezas'}">${j ? j > N ? '⭐' : j : '📦'}</button>`).join('');
   $('antes').disabled = !est.paso; $('sigue').disabled = est.paso > N;
   $('hojas').className = z < 0 || z >= N ? 'juntar' : '';
-  const lista = (q, como) => `<ul class="lista">${q.map(([k, c]) => `<li>${icono(k)}<span>${esc(nombre(k, c))}${como && P[k].como ? `<small>${esc(P[k].como)}</small>` : ''}</span><b>${c}</b></li>`).join('')}</ul>`;
+  const tabla = (q, como) => `<ul class="lista">${q.map(([k, c]) => `<li>${icono(k)}<span>${esc(nombre(k, c))}${como && P[k].como ? `<small>${esc(P[k].como)}</small>` : ''}</span><b>${c}</b></li>`).join('')}</ul>`;
   if (z < 0) {
-    $('texto').innerHTML = '<h2>Junta tus piezas</h2>' + (Object.values(est.hechos).some(m => m.length) ? NUEVO : '');
+    const hay = quedan(pl.id), falta = faltantes(pl, hay), otros = lista(enMesa(pl.id).map(p => esc(p.nombre)));
+    let aviso = '';
+    if (pl.cambios) aviso = `<div class="aviso"><span>🔄 ${esc(dichoCambios(L[est.i], pl.cambios))}, para usar lo que te sobra.</span><button class="b claro" id="originales">Usar las originales</button></div>`;
+    else if (falta.length) aviso = `<div class="aviso"><span>Ya tienes armado: ${otros}. Te falta${falta.length > 1 || falta[0][1] > 1 ? 'n' : ''} ${esc(lista(falta.map(([k, c]) => `${c} ${minus(k, c)}`)))}.</span>${adaptar(pl, hay) ? '<button class="b" id="cambiar">🔄 Cambiar piezas</button>' : '<b>Primero desarma algo.</b>'}</div>`;
+    $('texto').innerHTML = '<h2>Junta tus piezas</h2>' + aviso + (Object.values(est.hechos).some(m => m.length) ? NUEVO : '');
     $('hojas').innerHTML = `<div><div class="dibujo">${GIRAR}${dibujo(pl, 99, est.k)}</div><ul class="leer">
       <li><svg viewBox="0 0 40 40"><path d="${FLECHA.v}M20 5v24" fill="#2b2140" stroke="#2b2140" stroke-width="5"/></svg><span>El plano se ve <b>desde arriba</b>. La orilla de abajo es tu lado.</span></li>
       <li><svg viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" fill="#d9702f"/><path d="${FLECHA.v}" fill="#fff" stroke="#1b2023" stroke-width="1.6"/></svg><span>La <b>flecha</b> dice hacia dónde mira la cara.</span></li>
       <li><svg viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" fill="#fff" stroke="#d11a2a" stroke-width="3" stroke-dasharray="6 4"/></svg><span><b>Borde punteado:</b> se pega de lado. Ponlo al final.</span></li>
-      <li><svg viewBox="0 0 40 40"><path d="M8 21l9 10l16 -21" fill="none" stroke="#2E9E4F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Toca un cubito</b> del plano cuando ya lo pusiste.</span></li></ul></div>${lista(cuenta(pl.cubos), true)}`;
+      <li><svg viewBox="0 0 40 40"><path d="M8 21l9 10l16 -21" fill="none" stroke="#2E9E4F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Toca un cubito</b> del plano cuando ya lo pusiste.</span></li></ul></div>${tabla(cuenta(pl.cubos), true)}`;
   } else if (z >= N) {
-    const u = Object.fromEntries(cuenta(pl.cubos)), sobra = Object.entries(P).map(([k, p]) => [k, p.hay - (u[k] || 0)]).filter(q => q[1] > 0).sort((a, b) => b[1] - a[1]);
-    $('texto').innerHTML = '<h2>¡Lo lograste! 🎉</h2><p>¿Quieres agregarle algo tuyo? Esto es lo que te sobra.</p>' + NUEVO;
-    $('hojas').innerHTML = `<div class="dibujo">${GIRAR}${dibujo(pl, 99, est.k)}</div>${lista(sobra)}`;
+    const u = uso(pl), sobra = Object.entries(quedan(pl.id)).map(([k, c]) => [k, c - (u[k] || 0)]).filter(q => q[1] > 0).sort((a, b) => b[1] - a[1]);
+    $('texto').innerHTML = `<h2>¡Lo lograste! 🎉</h2><p>Mira lo que te sobra. ¿Lo dejas armado y haces otra cosa?</p><div class="fila">${L.length > 1 ? '<button class="b ok" id="otra">🧩 Armar algo más</button>' : ''}${NUEVO}</div>`;
+    $('hojas').innerHTML = `<div class="dibujo">${GIRAR}${dibujo(pl, 99, est.k)}</div>${tabla(sobra)}`;
   } else {
-    const v = pl.niveles[z];
-    $('texto').innerHTML = `<h2>${z + 1}. ${esc(v.titulo)}</h2>${v.nota ? `<p>${esc(v.nota)}</p>` : ''}<ul class="fichas">${cuenta(pl.cubos.filter(c => c[2] === z)).map(([k, c]) => `<li><button data-k="${k}" aria-pressed="false">${icono(k)}<b>${c}</b> ${esc(nombre(k, c))}</button></li>`).join('')}</ul>`;
+    const v = pl.niveles[z], {cambio, nota} = notaDe(pl, z);
+    $('texto').innerHTML = `<h2>${z + 1}. ${esc(v.titulo)}</h2>${cambio ? `<p class="aviso">🔄 ${esc(cambio)}</p>` : ''}${nota ? `<p>${esc(nota)}</p>` : ''}<ul class="fichas">${cuenta(pl.cubos.filter(c => c[2] === z)).map(([k, c]) => `<li><button data-k="${k}" aria-pressed="false">${icono(k)}<b>${c}</b> ${esc(nombre(k, c))}</button></li>`).join('')}</ul>`;
     $('hojas').innerHTML = `<div class="hoja">${plano(pl, z, est.foco, marcas(z))}</div><div class="dibujo">${GIRAR}${dibujo(pl, z + 1, est.k, true)}</div>`;
   }
 }
-const soloPlano = () => { $('hojas').querySelector('.hoja').innerHTML = plano(L[est.i], est.paso - 1, est.foco, marcas(est.paso - 1)); };
+const soloPlano = () => { $('hojas').querySelector('.hoja').innerHTML = plano(est.pl, est.paso - 1, est.foco, marcas(est.paso - 1)); };
 function confeti() {
   const c = document.createElement('div'); c.className = 'conf';
   c.innerHTML = Array.from({length: 60}, (_, i) => `<i style="left:${Math.random() * 100}%;background:${['#8fc741', '#1f9fd8', '#ba6f39', '#dfe6e9', '#ee8a2e', '#f2d541'][i % 6]};animation-delay:${Math.random()}s"></i>`).join('');
   document.body.append(c); setTimeout(() => c.remove(), 4500);
 }
-const callar = () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); };
+const callar = () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); document.querySelectorAll('.conf').forEach(c => c.remove()); };
 function paso(p) {
-  const N = L[est.i].niveles.length; callar();
+  const N = est.pl.niveles.length; callar();
   est.paso = Math.max(0, Math.min(N + 1, p)); est.foco = ''; est.listo = est.listo || est.paso > N;
   guarda(); pinta(); scrollTo(0, 0);
   if (est.paso > N) confeti();
 }
 function leerVoz() {
   if (!('speechSynthesis' in window)) return;
-  const pl = L[est.i], z = est.paso - 1, v = pl.niveles[z], q = cuenta(v ? pl.cubos.filter(c => c[2] === z) : pl.cubos);
+  const pl = est.pl, z = est.paso - 1, v = pl.niveles[z], q = cuenta(v ? pl.cubos.filter(c => c[2] === z) : pl.cubos);
   const piezas = q.map(([k, c]) => `${c === 1 ? 'un cubito de' : c} ${nombre(k, c).toLowerCase()}`).join(', ');
-  const u = new SpeechSynthesisUtterance(v ? `Nivel ${z + 1}. ${v.titulo}. Pon ${piezas}. ${v.nota}` : z < 0 ? `${pl.nombre}. Junta tus piezas: ${piezas}.` : '¡Lo lograste! ¿Quieres agregarle algo tuyo?');
+  const u = new SpeechSynthesisUtterance(v ? `Nivel ${z + 1}. ${v.titulo}. Pon ${piezas}. ${notaDe(pl, z).cambio} ${notaDe(pl, z).nota}` : z < 0 ? `${pl.nombre}. Junta tus piezas: ${piezas}.` : '¡Lo lograste! ¿Quieres armar algo más con lo que te sobra?');
   const vs = speechSynthesis.getVoices(); u.lang = 'es-MX'; u.rate = .95;
   u.voice = vs.find(x => /es[-_]MX/i.test(x.lang)) || vs.find(x => /es[-_](US|419)/i.test(x.lang)) || vs.find(x => /^es/i.test(x.lang)) || null;
   speechSynthesis.cancel(); speechSynthesis.speak(u);
 }
+/* Pantalla «Con lo que sobra»: arriba se marca lo armado y abajo sale lo que alcanza */
+function pintaSobras(entra) {
+  if (entra) {
+    const orden = p => lee(p.id).mesa ? 0 : terminado(p) ? 1 : 2;
+    $('armados').innerHTML = L.map((p, i) => [orden(p), i, p]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(([, i, p]) => `<button data-m="${i}">${esc(p.nombre)}</button>`).join('');
+  }
+  for (const b of $('armados').children) b.setAttribute('aria-pressed', !!lee(L[b.dataset.m].id).mesa);
+  const mesa = enMesa(), hay = quedan(), mal = Object.entries(hay).filter(q => q[1] < 0);
+  if (mal.length) {
+    $('alcanza').innerHTML = `<div class="titular"><h2>¡Uy! Esas no caben juntas</h2><p>Faltarían ${esc(lista(mal.map(([k, c]) => `${-c} ${minus(k, -c)}`)))}. Quita una.</p></div>`;
+    return;
+  }
+  const libres = L.filter(p => !lee(p.id).mesa), si = [], casi = [], no = [];
+  for (const p of libres) {
+    const m = adaptar(p, hay);
+    m ? (m.length ? casi : si).push([p, m]) : no.push(p);
+  }
+  const movidos = ([p, m]) => p.cubos.filter(c => m.some(q => q[0] === c[2] && q[1] === c[3])).length;
+  casi.sort((a, b) => movidos(a) - movidos(b));
+  const tarjeta = ([p, m], j) => `<a class="c${j % 4}" href="#${p.id}" data-abre="${L.indexOf(p)}">${dibujo(conCambios(p, m), 99, 0, false, false)}<span class="ya">${m.length ? '🔄 Con cambios' : '✅ Alcanza'}</span><h2>${inicial(p.nombre)}</h2>${m.length ? `<p class="cambio">${esc(dichoCambios(p, m))}</p>` : ''}<p class="cuantos"><b>${p.cubos.length} cubitos</b> <b>${esc(p.dificultad)}</b></p><span class="b ok">Armar</span></a>`;
+  const juntas = tercias(si.map(q => q[0]), hay).map((t, j) => {
+    const n = suma(t.map(p => p.cubos.length));
+    return `<li class="c${(j + 1) % 4}"><div class="tres">${t.map(p => `<a href="#${p.id}" data-abre="${L.indexOf(p)}">${dibujo(p, 99, 0, false, false)}${esc(p.nombre)}</a>`).join('')}</div><p>Usan ${n} cubitos y te sobran ${suma(hay) - n}.</p></li>`;
+  }).join('');
+  $('alcanza').innerHTML = (mesa.length ? `<div class="titular"><h2>Te quedan ${suma(hay)} cubitos.${si.length ? ' Puedes armar:' : ''}</h2></div><div class="tarjetas">${si.map(tarjeta).join('')}</div>` : '') +
+    (juntas ? `<div class="titular"><h2>${mesa.length ? 'O tres cosas a la vez:' : 'Si no tienes nada armado, estas tres caben juntas:'}</h2></div><ul class="juntas">${juntas}</ul>` : '') +
+    (casi.length ? `<div class="titular"><h2>Cambiando unas piezas también alcanza:</h2></div><div class="tarjetas">${casi.map(tarjeta).join('')}</div>` : '') +
+    (no.length ? `<div class="titular"><p>Para armar ${esc(lista(no.map(p => p.nombre)))}, primero hay que desarmar algo.</p></div>` : '');
+}
+/* Abre un plano desde ahí: si ya iba a medias y todavía alcanza, lo deja igual; si no, lo empieza con los cambios que tocan */
+function abreConSobras(p) {
+  const g = lee(p.id), hay = quedan(p.id), medias = g.paso > 0 && g.paso <= p.niveles.length;
+  if (medias && !faltantes(version(p), hay).length) return;
+  guardaPlan(p.id, {paso: 0, hechos: {}, cambios: adaptar(p, hay) || []});
+}
+
 function ruta() {
-  const i = L.length === 1 ? 0 : L.findIndex(p => '#' + p.id === location.hash);
-  callar(); $('elegir').hidden = i >= 0; $('armar').hidden = i < 0; est.i = i;
-  if (i < 0) { estrellas(); scrollTo(0, 0); return; }
+  const sob = location.hash === '#sobras' && L.length > 1, jug = location.hash === '#jugador' && !!API, i = L.length === 1 ? 0 : L.findIndex(p => '#' + p.id === location.hash);
+  callar(); $('sobras').hidden = !sob; $('jugador').hidden = !jug; $('elegir').hidden = sob || jug || i >= 0; $('armar').hidden = i < 0; est.i = i;
+  if (jug) { pintaJugador(); scrollTo(0, 0); return; }
+  if (i < 0) { est.desde = sob ? '#sobras' : '#elegir'; sob ? pintaSobras(true) : estrellas(); scrollTo(0, 0); sincroniza(); return; }
   const g = lee(L[i].id);
-  est.k = 0; est.hechos = g.hechos || {}; est.listo = terminado(g, L[i]);
-  $('armar').className = 'c' + i % 4; $('cual').innerHTML = inicial(L[i].nombre);
+  est.pl = version(L[i]); est.k = 0; est.hechos = g.hechos || {}; est.listo = acabado(L[i]);
+  $('armar').className = 'c' + i % 4; $('cual').innerHTML = inicial(L[i].nombre); $('volver').href = est.desde;
   if (L.length === 1) { $('volver').hidden = !CASA; $('volver').href = CASA || '#'; $('volver').textContent = '🏠'; }
   est.paso = Math.min(+g.paso || 0, L[i].niveles.length); est.foco = ''; pinta(); scrollTo(0, 0);
 }
+
+/* ---- ¿Quién juega? ---- */
+const dice = (texto, botones = '') => { $('dicho').innerHTML = `<p><b>${texto}</b></p>${botones && `<div class="fila">${botones}</div>`}`; };
+function pintaJugador() {
+  const antes = (leeCaja('jugadores') || []).filter(j => !jugador || j.id !== jugador.id);
+  $('ahorita').innerHTML = jugador ? `Ahorita juega <b>${esc(jugador.nombre)}</b>. ¿Quieres cambiar?` : 'Con tu nombre, lo que armas sale en cualquier tablet, celular o computadora.';
+  $('conocidos').innerHTML = antes.map(j => `<button class="b" data-j="${esc(j.nombre)}">🙂 ${esc(j.nombre)}</button>`).join('');
+  $('nombre').value = $('dicho').innerHTML = ''; $('entrar').hidden = false; $('salir').hidden = !jugador;
+}
+async function entra(nombre, crear) {
+  nombre = nombre.replace(/[^\p{L}\p{N} ]/gu, ' ').trim(); if (!nombre) { dice('Primero escribe tu nombre.'); $('nombre').focus(); return; }
+  dice('Buscando…');
+  let d;
+  try { d = await pregunta({jugador: nombre, crear: !!crear}); } catch (e) { dice(e.lleno ? 'Ya no caben más jugadores.' : 'No pude conectarme. Revisa el internet e intenta otra vez.'); return; }
+  if (!d.existe) { dice(`No encuentro a ${esc(d.nombre)}. ¿Es un jugador nuevo?`, `<button class="b ok" data-crea="${esc(d.nombre)}">Sí, es nuevo</button><button class="b claro" data-corrige>No, corregir el nombre</button>`); return; }
+  apura(); jugador = {id: d.id, nombre: d.nombre}; ponCaja('jugador', jugador);
+  ponCaja('jugadores', [jugador, ...(leeCaja('jugadores') || []).filter(j => j.id !== d.id)].slice(0, 6));
+  abreCaja(); junta(d.planes); hayRed = true; cierraCaja();
+  const sueltos = Object.values(deEsteAparato()).filter(g => g.listo || g.mesa || g.paso);
+  if (!sueltos.length) { location.hash = 'elegir'; return; }
+  $('conocidos').innerHTML = ''; $('entrar').hidden = $('salir').hidden = true;
+  $('ahorita').innerHTML = `<b>¡Hola, ${esc(d.nombre)}!</b>`;
+  dice(`En este aparato hay ${sueltos.length === 1 ? 'una construcción guardada' : sueltos.length + ' construcciones guardadas'} sin nombre. ¿${sueltos.length === 1 ? 'Es tuya' : 'Son tuyas'}?`, '<button class="b ok" data-mias>Sí, juntarlas con las mías</button><button class="b claro" data-ajenas>No, son de alguien más</button>');
+}
+/* Manda lo pendiente sin esperar respuesta: al cambiar de jugador o al cerrar la página */
+const apura = () => { if (jugador && porSubir.size && navigator.sendBeacon) navigator.sendBeacon(API, JSON.stringify({jugador: jugador.nombre, planes: pendientes()})); };
+/* Lo que estaba suelto en el aparato pasa al jugador. Si ya lo tenía, se queda con lo que va más adelante. */
+function adopta() {
+  for (const [id, g] of Object.entries(deEsteAparato())) {
+    const mio = lee(id), t = g.t || 1 + (g.paso || 0) + (g.listo ? 1000 : 0), listo = !!(g.listo || mio.listo);
+    caja[id] = t > (mio.t || 0) ? {...g, t, listo} : {...mio, listo};
+    porSubir.add(id); ponCaja(id, null);
+  }
+  cierraCaja(); sincroniza();
+}
+$('entrar').addEventListener('submit', e => { e.preventDefault(); entra($('nombre').value); });
+$('jugador').addEventListener('click', e => {
+  const va = x => e.target.closest(x);
+  if (va('[data-j]')) entra(va('[data-j]').dataset.j);
+  else if (va('[data-crea]')) entra(va('[data-crea]').dataset.crea, true);
+  else if (va('[data-corrige]')) { $('dicho').innerHTML = ''; $('nombre').focus(); }
+  else if (va('[data-mias]')) { adopta(); location.hash = 'elegir'; }
+  else if (va('[data-ajenas]')) location.hash = 'elegir';
+  else if (va('#salir')) { apura(); jugador = null; ponCaja('jugador', null); abreCaja(); location.hash = 'elegir'; }
+});
+document.addEventListener('visibilitychange', () => { document.visibilityState === 'visible' ? sincroniza() : apura(); });
+addEventListener('online', sincroniza);
 
 $('antes').addEventListener('click', () => paso(est.paso - 1));
 $('sigue').addEventListener('click', () => paso(est.paso + 1));
 $('voz').addEventListener('click', leerVoz);
 $('pasos').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) paso(+b.dataset.p); });
 $('texto').addEventListener('click', e => {
-  if (e.target.closest('#nuevo')) { est.hechos = {}; paso(0); return; }
+  const id = est.pl.id, va = x => e.target.closest(x);
+  if (va('#nuevo') || va('#originales')) { guardaPlan(id, {paso: 0, hechos: {}, cambios: [], mesa: false, listo: est.listo}); ruta(); return; }
+  if (va('#cambiar')) { guardaPlan(id, {paso: 0, hechos: {}, cambios: adaptar(L[est.i], quedan(id)) || []}); ruta(); return; }
+  if (va('#otra')) { guardaPlan(id, {mesa: true}); location.hash = 'sobras'; return; }
   const b = e.target.closest('[data-k]'); if (!b) return;
   est.foco = est.foco === b.dataset.k ? '' : b.dataset.k;
   for (const x of $('texto').querySelectorAll('[data-k]')) x.setAttribute('aria-pressed', x.dataset.k === est.foco);
@@ -285,19 +575,30 @@ $('texto').addEventListener('click', e => {
 $('hojas').addEventListener('click', e => {
   if (e.target.closest('#girar')) {
     est.k = (est.k + 1) % 4;
-    const N = L[est.i].niveles.length, en = est.paso && est.paso <= N;
-    $('girar').nextElementSibling.outerHTML = dibujo(L[est.i], en ? est.paso : 99, est.k, en);
+    const N = est.pl.niveles.length, en = est.paso && est.paso <= N;
+    $('girar').nextElementSibling.outerHTML = dibujo(est.pl, en ? est.paso : 99, est.k, en);
     return;
   }
   const c = e.target.closest('[data-c]'); if (!c) return;
   const z = est.paso - 1, m = marcas(z), q = c.dataset.c, falta = m.has(q) ? 0 : 1;
   falta ? m.add(q) : m.delete(q);
   est.hechos[z] = [...m]; guarda(); soloPlano();
-  if (falta && m.size === L[est.i].cubos.filter(x => x[2] === z).length) { $('sigue').classList.remove('late'); void $('sigue').offsetWidth; $('sigue').classList.add('late'); }
+  if (falta && m.size === est.pl.cubos.filter(x => x[2] === z).length) { $('sigue').classList.remove('late'); void $('sigue').offsetWidth; $('sigue').classList.add('late'); }
 });
 addEventListener('keydown', e => { if (est.i < 0) return; if (e.key === 'ArrowRight') paso(est.paso + 1); if (e.key === 'ArrowLeft') paso(est.paso - 1); });
+$('armados').addEventListener('click', e => {
+  const b = e.target.closest('[data-m]'); if (!b) return;
+  const p = L[b.dataset.m], g = lee(p.id);
+  // Si lo desmarca luego luego, fue un toque sin querer y no gana estrella; si lo tuvo marcado un rato, sí lo armó
+  guardaPlan(p.id, g.mesa ? {mesa: false, cambios: [], paso: 0, hechos: {}, listo: acabado(p) || ahora() - g.t > 6e5} : {mesa: true});
+  pintaSobras();
+});
+$('alcanza').addEventListener('click', e => { const a = e.target.closest('[data-abre]'); if (a) abreConSobras(L[a.dataset.abre]); });
+window.cubitos = {L, P, uso, adaptar, conCambios, tercias};  // para cubitos/prueba.py
 addEventListener('hashchange', ruta);
+abreCaja();
 ruta();
+sincroniza();
 }
 </script>
 </body>

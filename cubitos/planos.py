@@ -53,6 +53,10 @@ def leer_inventario(ruta):
         if p["clave"] in piezas:
             sys.exit(f"Inventario: la clave {p['clave']} está repetida.")
         piezas[p["clave"]] = p
+    for p in piezas.values():
+        for otra in p.get("cambia", []):
+            if otra not in piezas or otra == p["clave"]:
+                sys.exit(f"Inventario: {p['clave']} no se puede cambiar por {otra!r}.")
     return piezas, datos.get("iman", 1)
 
 
@@ -285,8 +289,8 @@ def vista(plan, cubos, medida, piezas, dist, ruta):
 # ---------- pagina ----------
 
 def pagina(planes, piezas, ruta):
-    datos = {"titulo": "Arma con Cubitos", "casa": "../",
-             "piezas": {k: {c: p[c] for c in ("nombre", "varios", "color", "tipo", "como", "hay") if c in p} for k, p in piezas.items()},
+    datos = {"titulo": "Arma con Cubitos", "casa": "../", "api": "/api/cubitos",
+             "piezas": {k: {c: p[c] for c in ("nombre", "varios", "color", "tipo", "cambia", "como", "hay") if c in p} for k, p in piezas.items()},
              "planes": []}
     for plan, cubos, medida, dist in sorted(planes, key=lambda p: len(p[1])):  # los más chicos primero
         datos["planes"].append({
@@ -322,8 +326,8 @@ def main():
         usa, dist, avi = Counter(), {}, []
         if not err:
             usa, dist, err, avi = revisar(plan, cubos, medida, piezas, iman)
-        if slug(plan["nombre"]) in ids:
-            err.append("Ya hay otro plano con ese nombre.")
+        if slug(plan["nombre"]) in ids | {"elegir", "sobras", "jugador", "jugadores"}:
+            err.append("Ese nombre ya está ocupado.")
         ids.add(slug(plan["nombre"]))
         informe(plan, cubos, medida, piezas, usa, dist, err, avi)
         if usa:

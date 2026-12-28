@@ -1,0 +1,37 @@
+{
+  "nombre": "Fuente",
+  "dificultad": "Fácil",
+  "resumen": "Una fuente de troncos con el agua cayendo.",
+  "niveles": [
+    {"titulo": "El agua y la orilla",
+     "nota": "Pon primero el agua y luego rodéala de troncos.",
+     "mapa": [
+      "Tr  Tr- Tr- Tr- Tr",
+      "Tr| Ag  Ag  Ag  Tr|",
+      "Tr| Ag  Ag  Ag  Tr|",
+      "Tr| Ag  Ag  Ag  Tr|",
+      "Tr  Tr- Tr- Tr- Tr"]},
+    {"titulo": "La columna",
+     "mapa": [
+      ".   .   .   .   .",
+      ".   .   .   .   .",
+      ".   .   Tr  .   .",
+      ".   .   .   .   .",
+      ".   .   .   .   ."]},
+    {"titulo": "El agua que cae",
+     "nota": "Primero el agua del centro y luego la de los lados.",
+     "mapa": [
+      ".   .   .   .   .",
+      ".   .   Ag  .   .",
+      ".   Ag  Ag  Ag  .",
+      ".   .   Ag  .   .",
+      ".   .   .   .   ."]},
+    {"titulo": "El chorro de arriba",
+     "mapa": [
+      ".   .   .   .   .",
+      ".   .   .   .   .",
+      ".   .   Ag  .   .",
+      ".   .   .   .   .",
+      ".   .   .   .   ."]}
+  ]
+}

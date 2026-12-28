@@ -1,0 +1,30 @@
+{
+  "nombre": "Vaquita",
+  "dificultad": "Muy fácil",
+  "resumen": "Una vaquita blanca con manchas y nariz de ladrillo.",
+  "niveles": [
+    {"titulo": "Las patas y la panza",
+     "nota": "Las patas son de tronco y la panza, de abedul. Todos van parados.",
+     "mapa": [
+      ".   Tr  .   .   Tr  .",
+      ".   Ab  Ab  Ab  Ab  .",
+      ".   Tr  .   .   Tr  ."]},
+    {"titulo": "El cuerpo y la cola",
+     "nota": "Pon primero la fila de en medio. La cola se pega de lado, al final.",
+     "mapa": [
+      ".   Ab- Ab- Ab- Ab  .",
+      "Tr  Ab- Ab- Ab- Ab  .",
+      ".   Ab- Ab- Ab- Ab  ."]},
+    {"titulo": "La cabeza",
+     "nota": "Los ojos son troncos acostados: los anillos miran a la derecha. El ladrillo es la nariz.",
+     "mapa": [
+      ".   .   .   .   Tr- .",
+      ".   .   .   .   Ab| La",
+      ".   .   .   .   Tr- ."]},
+    {"titulo": "Los cuernos",
+     "mapa": [
+      ".   .   .   .   Ab  .",
+      ".   .   .   .   .   .",
+      ".   .   .   .   Ab  ."]}
+  ]
+}

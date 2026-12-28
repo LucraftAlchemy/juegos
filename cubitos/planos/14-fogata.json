@@ -1,0 +1,23 @@
+{
+  "nombre": "Fogata",
+  "dificultad": "Muy fácil",
+  "resumen": "Una fogata con troncos para sentarse y dos amigos.",
+  "niveles": [
+    {"titulo": "La leña y los asientos",
+     "nota": "La leña forma una cruz. Los asientos van alrededor.",
+     "mapa": [
+      ".   Tr- Tr- Tr- .",
+      ".   .   .   .   .",
+      "Tr| .   Tr| .   .",
+      "Tr| Tr- Tr  Tr- .",
+      "Tr| .   Tr| .   ."]},
+    {"titulo": "El fuego y los amigos",
+     "nota": "La calabaza es el fuego.",
+     "mapa": [
+      ".   .   Stv .   .",
+      ".   .   .   .   .",
+      ".   .   .   .   .",
+      "Fe> .   Cav .   .",
+      ".   .   .   .   ."]}
+  ]
+}

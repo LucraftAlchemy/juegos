@@ -1,0 +1,22 @@
+{
+  "nombre": "Tortuga",
+  "dificultad": "Muy fácil",
+  "resumen": "Una tortuga con caparazón de pasto.",
+  "niveles": [
+    {"titulo": "Las patas, la cola y la cabeza",
+     "nota": "Empieza por el pasto de en medio.",
+     "mapa": [
+      ".   Tr  .   Tr  .",
+      ".   Pa  Pa  Pa  .",
+      "Tr- Pa  Pa  Pa  Fe>",
+      ".   Pa  Pa  Pa  .",
+      ".   Tr  .   Tr  ."]},
+    {"titulo": "El caparazón",
+     "mapa": [
+      ".   .   .   .   .",
+      ".   .   Pa  .   .",
+      ".   Pa  Pa  Pa  .",
+      ".   .   Pa  .   .",
+      ".   .   .   .   ."]}
+  ]
+}
